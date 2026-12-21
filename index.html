@@ -2,13 +2,12 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đề Ôn Tập Kiểm Tra Cuối Kì I - Địa Lí 12 (NH: 2026 - 2027)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nội Dung Ôn Tập Cuối Kì I - Công Nghệ 12 (NH: 2026 - 2027)</title>
   <style>
     :root {
       --bg: #f3f6fa;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
       --navy: #0c1b33;
       --text: #0f172a;
       --muted: #64748b;
@@ -32,7 +31,10 @@
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       margin: 0;
@@ -44,7 +46,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body { padding-bottom: 64px; }
+    body {
+      padding-bottom: 64px;
+    }
 
     .container {
       max-width: 1020px;
@@ -52,7 +56,7 @@
       padding: 0 16px;
     }
 
-    /* Header & Sticky Controls */
+    /* Header cố định giống ảnh mẫu */
     .site-header {
       position: sticky;
       top: 0;
@@ -68,7 +72,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .subject-label {
@@ -92,18 +96,20 @@
 
     .main-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--text);
       line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
     .subtitle {
-      margin: 4px 0 12px;
+      margin: 3px 0 12px;
       font-size: 13px;
       color: var(--muted);
     }
 
+    /* Thanh công cụ ngang */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -114,7 +120,7 @@
     .mode-switch {
       display: inline-flex;
       align-items: center;
-      padding: 4px;
+      padding: 3px;
       background: #f1f5f9;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -127,7 +133,7 @@
       font-size: 13px;
       font-weight: 600;
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -135,6 +141,7 @@
     .mode-btn.active {
       background: #fff;
       color: var(--blue);
+      font-weight: 700;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
     }
 
@@ -146,13 +153,18 @@
       border-radius: 12px;
       background: #fff;
       border: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
     }
 
-    .timer-icon { width: 16px; height: 16px; color: var(--blue); flex-shrink: 0; }
+    .timer-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
 
     .icon-btn {
       border: 0;
@@ -165,7 +177,11 @@
       align-items: center;
       justify-content: center;
     }
-    .icon-btn:hover { background: #f1f5f9; color: var(--text); }
+
+    .icon-btn:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
 
     .btn {
       display: inline-flex;
@@ -182,8 +198,15 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .btn:hover { background: #f8fafc; border-color: var(--border-strong); }
-    .btn:active { transform: scale(0.98); }
+
+    .btn:hover {
+      background: #f8fafc;
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
 
     .btn-green {
       background: var(--green);
@@ -191,7 +214,11 @@
       color: #fff;
       font-weight: 700;
     }
-    .btn-green:hover { background: var(--green-dark); border-color: var(--green-dark); }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
 
     .btn-blue {
       background: var(--blue);
@@ -199,7 +226,11 @@
       color: #fff;
       font-weight: 700;
     }
-    .btn-blue:hover { background: #1d4ed8; border-color: #1d4ed8; }
+
+    .btn-blue:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
 
     .btn-danger:hover {
       background: #fef2f2;
@@ -215,12 +246,13 @@
       flex-wrap: wrap;
     }
 
+    /* Dòng 5: Tiến độ + Progress Bar */
     .progress-row {
       margin-top: 10px;
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
@@ -235,14 +267,19 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #2563eb, #059669);
+      background: var(--blue);
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
 
-    /* Main Content */
-    main { margin-top: 20px; }
+    /* Nội dung chính */
+    main {
+      margin-top: 20px;
+    }
 
-    .section-block { margin-bottom: 28px; }
+    .section-block {
+      margin-bottom: 28px;
+    }
 
     .section-header {
       background: var(--navy);
@@ -315,70 +352,6 @@
       flex: 1;
     }
 
-    .passage-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--blue);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      font-size: 14px;
-      color: #334155;
-      white-space: pre-line;
-    }
-
-    /* Data Tables */
-    .table-wrap {
-      overflow-x: auto;
-      margin: 10px 0 14px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      background: #fff;
-    }
-
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      min-width: 420px;
-    }
-
-    table.data-table th,
-    table.data-table td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: center;
-    }
-
-    table.data-table th {
-      background: #f1f5f9;
-      font-weight: 700;
-      color: #1e293b;
-    }
-
-    table.data-table td:first-child {
-      text-align: left;
-      font-weight: 600;
-      color: #0f172a;
-    }
-
-    .table-caption {
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      color: #1e293b;
-      margin: 6px 0 4px;
-    }
-
-    .table-source {
-      font-size: 12px;
-      font-style: italic;
-      color: var(--muted);
-      text-align: right;
-      margin: 4px 0 10px;
-    }
-
-    /* MCQ Options */
     .opts-list {
       display: flex;
       flex-direction: column;
@@ -407,7 +380,11 @@
       background: #f8fafc;
     }
 
-    .opt-btn:disabled { cursor: default; opacity: 0.98; pointer-events: none; }
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.98;
+      pointer-events: none;
+    }
 
     .opt-btn.selected {
       border-color: var(--blue);
@@ -419,129 +396,21 @@
       border-color: var(--green);
       background: var(--green-soft);
       color: var(--green-text);
+      font-weight: 600;
     }
 
     .opt-btn.wrong {
       border-color: var(--red);
       background: var(--red-soft);
       color: var(--red-text);
+      font-weight: 600;
     }
 
-    .opt-letter { font-weight: 800; flex-shrink: 0; }
-
-    /* True / False items */
-    .tf-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tf-row {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tf-row.correct {
-      border-color: var(--green-border);
-      background: var(--green-soft);
-    }
-
-    .tf-row.wrong {
-      border-color: var(--red-border);
-      background: var(--red-soft);
-    }
-
-    .tf-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .tf-statement {
-      font-size: 14.5px;
-      color: #1e293b;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .tf-btns {
-      display: inline-flex;
-      gap: 8px;
+    .opt-letter {
+      font-weight: 800;
       flex-shrink: 0;
     }
 
-    .tf-btn {
-      min-width: 74px;
-      padding: 7px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      color: #334155;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tf-btn:disabled { cursor: default; opacity: 0.95; pointer-events: none; }
-
-    .tf-btn.selected {
-      border-color: var(--blue);
-      background: var(--blue);
-      color: #fff;
-    }
-
-    .tf-btn.correct {
-      border-color: var(--green);
-      background: var(--green);
-      color: #fff;
-    }
-
-    .tf-btn.wrong {
-      border-color: var(--red);
-      background: var(--red);
-      color: #fff;
-    }
-
-    /* Short Answer */
-    .sa-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .sa-input {
-      width: 190px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      background: #fff;
-      outline: none;
-    }
-
-    .sa-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-
-    .sa-input:disabled {
-      background: #f1f5f9;
-      color: #334155;
-      pointer-events: none;
-    }
-
-    /* Feedback banner */
     .feedback {
       margin-top: 10px;
       padding: 8px 12px;
@@ -550,23 +419,26 @@
       font-weight: 600;
       border: 1px solid transparent;
     }
+
     .feedback.ok {
       background: var(--green-soft);
       border-color: var(--green-border);
       color: var(--green-text);
     }
+
     .feedback.bad {
       background: var(--red-soft);
       border-color: var(--red-border);
       color: var(--red-text);
     }
+
     .feedback.warn {
       background: var(--amber-soft);
       border-color: var(--amber-border);
       color: var(--amber-text);
     }
 
-    /* Result Banner */
+    /* Banner kết quả */
     .result-banner {
       background: #fff;
       border: 1px solid var(--blue-border);
@@ -590,20 +462,7 @@
       font-weight: 800;
     }
 
-    .submit-bar {
-      display: flex;
-      justify-content: center;
-      margin: 24px 0 12px;
-    }
-
-    .submit-btn {
-      padding: 13px 28px;
-      font-size: 15px;
-      border-radius: 14px;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-    }
-
-    /* Essay */
+    /* Tự luận */
     .essay-textarea {
       width: 100%;
       min-height: 92px;
@@ -617,13 +476,38 @@
       outline: none;
       resize: vertical;
     }
+
     .essay-textarea:focus {
       background: #fff;
       border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
-    /* Modal & Toast */
+    details {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 13.5px;
+      user-select: none;
+    }
+
+    .ans-body {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #1e293b;
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    /* Modal xác nhận tùy chỉnh (không dùng alert/confirm) */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -644,10 +528,25 @@
       box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
     }
 
-    .modal-title { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
-    .modal-msg { margin: 0 0 18px; font-size: 14px; color: #475569; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+    }
 
+    .modal-msg {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -665,7 +564,9 @@
       text-align: center;
     }
 
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     @media (max-width: 640px) {
       .main-title { font-size: 16px; }
@@ -678,19 +579,25 @@
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER CỐ ĐỊNH -->
   <header class="site-header">
     <div class="container">
+      <!-- Dòng 1 -->
       <div class="badge-row">
-        <span class="subject-label">ĐỊA LÍ LỚP 12</span>
+        <span class="subject-label">CÔNG NGHỆ LỚP 12</span>
         <span class="year-badge">NH: 2026 - 2027</span>
       </div>
-      <h1 class="main-title">ĐỀ ÔN TẬP KIỂM TRA CUỐI KÌ I, ĐỊA LÍ 12 NH: 2026 - 2027</h1>
-      <p class="subtitle">Phần I: 36 câu Trắc nghiệm nhiều lựa chọn &bull; Phần II: 9 câu Trắc nghiệm Đúng/Sai &bull; Phần III: 11 câu Trả lời ngắn</p>
 
+      <!-- Dòng 2 -->
+      <h1 class="main-title">NỘI DUNG ÔN TẬP CUỐI KÌ I, CÔNG NGHỆ 12</h1>
+
+      <!-- Dòng 3 -->
+      <p class="subtitle">Phần A: 40 câu Trắc nghiệm nhiều lựa chọn &bull; Phần B: 4 câu Tự luận kèm đáp án</p>
+
+      <!-- Dòng 4: Thanh công cụ ngang -->
       <div class="controls-bar">
         <div class="mode-switch">
-          <button type="button" class="mode-btn active" id="modeExamBtn">Thi thử (50 phút)</button>
+          <button type="button" class="mode-btn active" id="modeExamBtn">Thi thử (45 phút)</button>
           <button type="button" class="mode-btn" id="modePracticeBtn">Luyện tập (Xem ngay)</button>
         </div>
 
@@ -699,7 +606,7 @@
             <circle cx="12" cy="12" r="9"></circle>
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
           </svg>
-          <span id="timerDisplay">50 : 00</span>
+          <span id="timerDisplay">45 : 00</span>
           <button type="button" class="icon-btn" id="pauseBtn" title="Tạm dừng / Tiếp tục">
             <svg id="pauseIcon" width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M6 4a1 1 0 011 1v10a1 1 0 11-2 0V5a1 1 0 011-1zm8 0a1 1 0 011 1v10a1 1 0 11-2 0V5a1 1 0 011-1z" clip-rule="evenodd"></path>
@@ -720,73 +627,54 @@
         <div class="right-actions">
           <button type="button" class="btn" id="shuffleBtn">Trộn câu hỏi</button>
           <button type="button" class="btn btn-danger" id="resetBtn">Làm lại từ đầu</button>
+          <button type="button" class="btn btn-blue" id="submitBtn">Nộp bài</button>
         </div>
       </div>
 
+      <!-- Dòng 5: Tiến độ + Progress Bar -->
       <div class="progress-row">
-        <span id="statusText" style="font-weight: 600;">Đã làm: 0/56 mục</span>
-        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="statusText" style="font-weight: 600;">Đã làm: 0/40 câu</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
         <span id="scoreText" class="hidden" style="font-weight: 700; color: #0f172a;"></span>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Result Banner -->
+    <!-- Banner kết quả khi nộp bài -->
     <div id="resultBanner" class="result-banner hidden">
       <div>
-        <div style="font-size: 18px; font-weight: 800;">Kết quả bài làm (Phần I, II, III)</div>
+        <div style="font-size: 18px; font-weight: 800;">Kết quả bài làm Trắc nghiệm (Phần A)</div>
         <div id="resultSummary" style="font-size: 13.5px; color: #475569; margin-top: 4px;"></div>
       </div>
       <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-        <div id="resultScore" class="result-score">0,00 / 8,00</div>
+        <div id="resultScore" class="result-score">0,00 / 10,00</div>
         <button type="button" class="btn btn-blue" id="retryBtn">Làm đề mới</button>
       </div>
     </div>
 
-    <!-- PHẦN I -->
+    <!-- PHẦN A: TRẮC NGHIỆM -->
     <section class="section-block">
       <div class="section-header">
-        <h2>Phần I. Trắc nghiệm nhiều phương án lựa chọn (36 câu)</h2>
-        <p>Mỗi câu hỏi thí sinh chỉ chọn một phương án đúng nhất.</p>
+        <h2>Phần A. Trắc nghiệm nhiều phương án lựa chọn (40 câu)</h2>
+        <p>Mỗi câu hỏi thí sinh chỉ chọn một phương án đúng nhất. Đáp án sẽ bị khóa ngay sau khi chọn ở cả 2 chế độ.</p>
       </div>
-      <div class="card-list" id="part1List"></div>
+      <div class="card-list" id="mcqList"></div>
     </section>
 
-    <!-- PHẦN II -->
+    <!-- PHẦN B: TỰ LUẬN -->
     <section class="section-block">
       <div class="section-header">
-        <h2>Phần II. Trắc nghiệm Đúng / Sai (9 câu)</h2>
-        <p>Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai.</p>
+        <h2>Phần B. Tự luận (4 câu)</h2>
+        <p>Ghi chú câu trả lời vào ô bên dưới, sau đó mở phần "Xem đáp án gợi ý" để tự đối chiếu.</p>
       </div>
-      <div class="card-list" id="part2List"></div>
-    </section>
-
-    <!-- PHẦN III -->
-    <section class="section-block">
-      <div class="section-header">
-        <h2>Phần III. Trắc nghiệm trả lời ngắn (11 câu)</h2>
-        <p>Nhập kết quả số (chấp nhận cả dấu phẩy "," hoặc dấu chấm ".").</p>
-      </div>
-      <div class="card-list" id="part3List"></div>
-    </section>
-
-    <!-- Submit Button for Exam Mode -->
-    <div class="submit-bar" id="submitBar">
-      <button type="button" class="btn btn-blue submit-btn" id="submitExamBtn">Nộp bài &amp; Chấm điểm</button>
-    </div>
-
-    <!-- PHẦN IV -->
-    <section class="section-block" style="margin-top: 32px;">
-      <div class="section-header">
-        <h2>Phần IV. Tự luận (6 câu)</h2>
-        <p>Ô ghi chú tự luyện (tự động lưu offline trên máy).</p>
-      </div>
-      <div class="card-list" id="part4List"></div>
+      <div class="card-list" id="essayList"></div>
     </section>
   </main>
 
-  <!-- Custom Confirm Modal -->
+  <!-- Modal xác nhận tùy chỉnh -->
   <div id="modalOverlay" class="modal-overlay hidden">
     <div class="modal-box">
       <h3 id="modalTitle" class="modal-title">Xác nhận</h3>
@@ -798,311 +686,26 @@
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Toast thông báo -->
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORAGE_KEY = "dialy12_cki_2026_state_v1";
-    const EXAM_DURATION_SEC = 50 * 60;
+    const STORAGE_KEY = "cn12_cki_2026_final_v1";
+    const EXAM_DURATION_SEC = 45 * 60;
 
-    // Phần I: 36 câu trắc nghiệm (đáp án đúng chính xác theo tờ đáp án viết tay)
-    const PART1 = [
-      { id: 1, q: "Thiên nhiên phần lãnh thổ phía Bắc nước ta (từ dãy Bạch Mã trở ra) có đặc điểm nổi bật là", opts: ["nền nhiệt độ cao quanh năm, có hai mùa mưa và khô rõ rệt.", "mang sắc thái cận xích đạo gió mùa, biên độ nhiệt năm nhỏ.", "mang sắc thái nhiệt đới ẩm gió mùa có một mùa đông lạnh.", "khí hậu phân hóa sâu sắc theo độ cao với đủ 3 đai cao địa hình."], ans: 2 },
-      { id: 2, q: "Nguyên nhân chủ yếu tạo nên sự phân hóa thiên nhiên theo chiều Đông – Tây ở nước ta là do tác động kết hợp của", opts: ["gió mùa và hướng của các dãy núi.", "vị trí địa lí và hình dáng lãnh thổ kéo dài.", "bức xạ Mặt Trời và hoạt động của Tín phong.", "độ cao địa hình và diện tích vùng biển rộng lớn."], ans: 0 },
-      { id: 3, q: "Tính chất địa đới của tự nhiên Việt Nam được biểu hiện ở", opts: ["địa hình nhiều đồi núi, gió đông nam và đất xám phù sa cổ.", "có các đồng bằng hạ lưu sông, gió phơn và đất phèn, mặn.", "nhiệt độ giảm theo độ cao, gió mùa tây nam và đất phù sa.", "nhiệt độ trung bình năm >20°C, gió tín phong và đất feralit."], ans: 3 },
-      { id: 4, q: "Hoạt động của Tín phong bán cầu Bắc từ tháng 11 đến tháng 4 năm sau đã ảnh hưởng như thế nào đến thời tiết, khí hậu nước ta?", opts: ["Lạnh khô ở miền Bắc, ổn định không mưa cho Nam Bộ.", "Nắng ấm ở miền Bắc, mùa khô cho Nam Bộ và vùng cao nguyên phía tây Nam Trung Bộ.", "Lạnh ẩm ở miền Bắc, mùa mưa kéo dài cho Nam Trung Bộ.", "Mùa khô sâu sắc cho vùng ven biển Trung Bộ, mưa lớn ở khu vực Nam Bộ."], ans: 1 },
-      { id: 5, q: "Giải pháp trọng tâm để ngành thuỷ sản nước ta tăng sức cạnh tranh và thích ứng với các rào cản thương mại quốc tế là", opts: ["phát triển sản xuất theo chuỗi giá trị và đạt tiêu chuẩn chất lượng.", "tập trung khai thác tối đa nguồn lợi hải sản tại các ngư trường lớn.", "hạn chế việc ứng dụng công nghệ cao để giảm chi phí đầu tư ban đầu.", "chỉ tập trung vào thị trường nội địa để tránh các biến động thế giới."], ans: 0 },
-      { id: 6, q: "Đặc điểm nổi bật của nguồn lao động nước ta hiện nay là", opts: ["phân bố đồng đều giữa đồng bằng và miền núi.", "tỉ lệ lao động đã qua đào tạo chiếm đa số tuyệt đối.", "lực lượng lao động dồi dào, tăng thêm mỗi năm.", "năng suất lao động cao hàng đầu khu vực Đông Nam Á."], ans: 2 },
-      { id: 7, q: "Tài nguyên sinh vật dưới nước, đặc biệt là nguồn hải sản ven bờ của nước ta bị giảm sút rõ rệt chủ yếu do", opts: ["mở rộng phạm vi, ngư trường đánh bắt xa bờ.", "diện tích rừng ngập mặn ngày càng bị thu hẹp.", "biến đổi khí hậu và tình trạng xâm nhập mặn.", "khai thác quá mức, ô nhiễm môi trường nước."], ans: 3 },
-      { id: 8, q: "Để tăng sản lượng thủy sản đánh bắt, vấn đề quan trọng nhất cần phải giải quyết là", opts: ["tìm kiếm các ngư trường mới.", "mở rộng quy mô nuôi trồng thủy sản.", "trang bị kiến thức mới cho ngư dân.", "đầu tư phương tiện đánh bắt hiện đại."], ans: 3 },
-      { id: 9, q: "Tình trạng thiếu việc làm ở nước ta hiện nay thường diễn ra phổ biến ở", opts: ["khu vực nông thôn.", "các khu công nghiệp tập trung.", "các thành phố trực thuộc Trung ương.", "các vùng kinh tế trọng điểm."], ans: 0 },
-      {
-        id: 10,
-        q: "Cho bảng số liệu dưới đây. Theo bảng số liệu, để thể hiện giá trị sản phẩm thu được trên 1 hécta đất trồng trọt và mặt nước nuôi trồng thủy sản của nước ta giai đoạn 2018 - 2024, các dạng biểu đồ nào sau đây là thích hợp?",
-        table: {
-          caption: "Giá trị sản phẩm thu được trên 1 hécta (ha) đất trồng trọt và mặt nước nuôi trồng thủy sản của nước ta, giai đoạn 2018 - 2024 (Đơn vị: Triệu đồng)",
-          headers: ["Năm", "2018", "2019", "2020", "2024"],
-          rows: [
-            ["Đất trồng trọt", "93,8", "97,9", "102,7", "141,1"],
-            ["Mặt nước nuôi trồng thủy sản", "222,6", "233,3", "237,3", "285,2"]
-          ],
-          source: "(Nguồn: Cục Thống kê Việt Nam, năm 2025)"
-        },
-        opts: ["Cột, kết hợp.", "Miền, cột.", "Đường, cột.", "Tròn, cột."],
-        ans: 2
-      },
-      { id: 11, q: "Quá trình đô thị hóa ở nước ta hiện nay có đặc điểm nào sau đây?", opts: ["Trình độ đô thị hóa đạt mức rất cao.", "Tỉ lệ dân thành thị có xu hướng tăng.", "Mạng lưới đô thị phân bố rất đồng đều.", "Cơ sở hạ tầng đô thị hoàn toàn đồng bộ."], ans: 1 },
-      { id: 12, q: "Đô thị ở nước ta hiện nay có vai trò quan trọng trong việc", opts: ["thu hẹp diện tích đất nông nghiệp toàn quốc.", "thúc đẩy tăng trưởng kinh tế và chuyển dịch cơ cấu lao động.", "giảm hoàn toàn tình trạng ô nhiễm môi trường nông thôn.", "làm giảm tỉ trọng của ngành dịch vụ trong cơ cấu GDP."], ans: 1 },
-      { id: 13, q: "Sự hình thành gió phơn Tây Nam ở các đồng bằng ven biển miền Trung nước ta là do tác động kết hợp của", opts: ["Gió tây nam từ Bắc Ấn Độ Dương đến và dãy Trường Sơn.", "gió mùa Tây Nam từ Nam bán cầu lên và dãy Trường Sơn.", "địa hình núi đồi kéo dài ở phía tây và Tín phong bán cầu Bắc.", "lãnh thổ hẹp ngang và hoạt động của các loại gió vào mùa hạ."], ans: 0 },
-      { id: 14, q: "Chuyển dịch cơ cấu ngành kinh tế của nước ta hiện nay đang diễn ra theo hướng", opts: ["tăng tỉ trọng nông, lâm, thủy sản; giảm tỉ trọng dịch vụ.", "giảm tỉ trọng công nghiệp và xây dựng; tăng tỉ trọng nông nghiệp.", "giảm tỉ trọng nông, lâm, thủy sản; tăng tỉ trọng công nghiệp, xây dựng và dịch vụ.", "giữ nguyên tỉ trọng các ngành kinh tế để đảm bảo ổn định xã hội."], ans: 2 },
-      { id: 15, q: "Khí hậu tác động đến sông ngòi nước ta thể hiện rõ qua", opts: ["tốc độ dòng chảy, hướng chảy của sông, mật độ và mạng lưới.", "mạng lưới, hướng chảy, mật độ, chế độ nước sông, tốc độ sông.", "mật độ, mạng lưới, tổng lượng nước, phù sa, chế độ nước sông.", "lưu lượng nước, độ dốc của con sông, hướng chảy, mật độ sông."], ans: 2 },
-      { id: 16, q: "Ý nghĩa chủ yếu của việc đẩy mạnh chuyển dịch cơ cấu thành phần kinh tế ở nước ta hiện nay là", opts: ["khai thác tối đa tài nguyên khoáng sản ở các vùng miền núi.", "huy động mọi nguồn lực của xã hội cho phát triển kinh tế.", "xóa bỏ hoàn toàn sự chênh lệch phát triển giữa các vùng.", "giảm tỉ lệ gia tăng dân số tự nhiên ở khu vực nông thôn."], ans: 1 },
-      {
-        id: 17,
-        q: "Cho bảng số liệu dưới đây. Theo bảng số liệu, nhận xét nào sau đây đúng về sự thay đổi số lượng bò và sản lượng thịt bò của nước ta, giai đoạn 2015 - 2024?",
-        table: {
-          caption: "Số lượng bò và sản lượng thịt bò của nước ta, giai đoạn 2015 - 2024",
-          headers: ["Năm", "2015", "2017", "2019", "2020", "2024"],
-          rows: [
-            ["Số lượng bò (nghìn con)", "5749,9", "6285,3", "6278", "6325,5", "6212,2"],
-            ["Sản lượng thịt bò (nghìn tấn)", "346,2", "394,1", "430,7", "441,5", "490,9"]
-          ],
-          source: "(Nguồn: Cục Thống kê Việt Nam, năm 2025)"
-        },
-        opts: ["Số lượng bò tăng nhanh hơn sản lượng thịt bò.", "Sản lượng thịt bò giảm liên tục.", "Số lượng bò tăng liên tục.", "Sản lượng thịt bò tăng nhanh hơn số lượng bò."],
-        ans: 3
-      },
-      { id: 18, q: "Cây công nghiệp lâu năm chủ lực của nước ta hiện nay là", opts: ["cà phê, cao su, hồ tiêu, điều.", "mía, lạc, đậu tương, bông.", "đay, cói, dâu tằm, thuốc lá.", "lúa gạo, ngô, khoai lang, sắn."], ans: 0 },
-      { id: 19, q: "Nguyên nhân chủ yếu làm cho sản lượng khai thác hải sản ở nước ta tăng nhanh trong thời gian gần đây là", opts: ["mở rộng thị trường.", "phát triển công nghiệp chế biến.", "tàu thuyền và ngư cụ ngày càng hiện đại.", "ngư dân có nhiều kinh nghiệm."], ans: 2 },
-      { id: 20, q: "Nhân tố có tính chất quyết định đến sự phát triển nền nông nghiệp nhiệt đới của nước ta là", opts: ["địa hình đa dạng.", "đất feralit.", "khí hậu nhiệt đới.", "nguồn nước."], ans: 2 },
-      { id: 21, q: "Sản phẩm nông nghiệp của nước ta chủ yếu có nguồn gốc", opts: ["nhiệt đới.", "ôn đới.", "cận nhiệt.", "hàn đới."], ans: 0 },
-      { id: 22, q: "Ở vùng trung du và miền núi nước ta có thế mạnh phát triển hoạt động nông nghiệp nào sau đây?", opts: ["Cây lâu năm và nuôi trồng thủy sản.", "Cây hàng năm và nuôi trồng thủy sản.", "Cây hàng năm và chăn nuôi gia súc lớn.", "Cây lâu năm và chăn nuôi gia súc lớn."], ans: 3 },
-      { id: 23, q: "Phát biểu nào sau đây không đúng với chăn nuôi gia cầm ở nước ta hiện nay?", opts: ["Là một trong số nguồn cung cấp thịt chủ yếu.", "Chăn nuôi gia cầm tăng mạnh với tổng đàn lớn.", "Tổng đàn gia cầm bị giảm khi có dịch bệnh.", "Sản phẩm chủ yếu để xuất khẩu ra nước ngoài."], ans: 3 },
-      {
-        id: 24,
-        q: "Cho bảng số liệu dưới đây. Theo bảng số liệu, để thể hiện sự thay đổi số lượng bò và sản lượng thịt bò của nước ta giai đoạn 2015 - 2024, các dạng biểu đồ nào sau đây là thích hợp?",
-        table: {
-          caption: "Số lượng bò và sản lượng thịt bò nước ta, giai đoạn 2015 - 2024",
-          headers: ["Năm", "2015", "2017", "2019", "2020", "2024"],
-          rows: [
-            ["Số lượng bò (nghìn con)", "5749,9", "6285,3", "6278", "6325,5", "6212,2"],
-            ["Sản lượng thịt bò (nghìn tấn)", "346,2", "394,1", "430,7", "441,5", "490,9"]
-          ],
-          source: "(Nguồn: Cục Thống kê Việt Nam, năm 2025)"
-        },
-        opts: ["Cột, miền, tròn.", "Đường, cột, kết hợp.", "Tròn, kết hợp, cột.", "Miền, đường, cột."],
-        ans: 1
-      },
-      { id: 25, q: "Nước ta có mấy ngư trường trọng điểm?", opts: ["4.", "5.", "6.", "7."], ans: 0 },
-      { id: 26, q: "Việc đẩy mạnh bảo vệ rừng đầu nguồn ở các vùng đồi núi nước ta có ý nghĩa chủ yếu là", opts: ["điều tiết nguồn nước và hạn chế thiên tai cho các vùng hạ du.", "cung cấp nguyên liệu tại chỗ cho ngành công nghiệp sản xuất giấy.", "tạo ra nhiều mặt hàng lâm sản có giá trị cao phục vụ xuất khẩu.", "xóa bỏ hoàn toàn khoảng cách về mức sống giữa các vùng miền."], ans: 0 },
-      { id: 27, q: "Chăn nuôi bò sữa ở nước ta hiện nay có xu hướng phát triển mạnh ở khu vực nào sau đây?", opts: ["Đồng bằng duyên hải.", "Các đồng bằng ven sông.", "Ven các thành phố lớn.", "Khu vực núi cao hiểm trở."], ans: 2 },
-      { id: 28, q: "Lương thực là mối quan tâm thường xuyên của Nhà nước ta vì", opts: ["khí hậu diễn biến thất thường, nhiều thiên tai.", "phần lớn nước ta có diện tích là đồi núi thấp.", "điều kiện tự nhiên không phù hợp cho sản xuất lương thực.", "nhằm đáp ứng nhu cầu của đời sống, sản xuất và xuất khẩu."], ans: 3 },
-      { id: 29, q: "Hoạt động đánh bắt và nuôi trồng thủy sản ở nước ta gặp những khó khăn chủ yếu nào sau đây?", opts: ["Vùng biển rộng lớn, tài nguyên đa dạng.", "Có nhiều ngư trường, bãi cá lớn.", "Nhiều bão, áp thấp và ô nhiễm môi trường.", "Nhiều vũng, vịnh, đầm phá ven bờ."], ans: 2 },
-      { id: 30, q: "Vùng có đàn lợn và gia cầm phát triển mạnh nhất nước ta hiện nay là", opts: ["Tây Nguyên và Đông Nam Bộ.", "Đồng bằng sông Hồng và Đồng bằng sông Cửu Long.", "Trung du và miền núi Bắc Bộ và Tây Nguyên.", "Bắc Trung Bộ và Duyên hải Nam Trung Bộ."], ans: 1 },
-      { id: 31, q: "Cơ cấu GDP phân theo thành phần kinh tế nước ta chuyển biến rõ rệt chủ yếu do", opts: ["chuyển sang nền kinh tế thị trường.", "thúc đẩy sự phát triển công nghiệp.", "lao động dồi dào và tăng hàng năm.", "tăng trưởng kinh tế gần đây nhanh."], ans: 0 },
-      { id: 32, q: "Giải pháp chủ yếu để nâng cao giá trị xuất khẩu cho nông sản nhiệt đới của nước ta hiện nay là", opts: ["mở rộng tối đa diện tích đất canh tác ở vùng đồi núi.", "phát triển công nghiệp chế biến gắn với xây dựng thương hiệu.", "tăng cường sử dụng phân bón hóa học để nâng cao sản lượng.", "tập trung xuất khẩu sản phẩm thô sang các thị trường truyền thống."], ans: 1 },
-      { id: 33, q: "Các khu nông nghiệp công nghệ cao thường được phân bố ở những nơi có thuận lợi về", opts: ["hạ tầng và công nghệ.", "địa hình rất bằng phẳng.", "nguồn tài nguyên lớn.", "vị trí giáp biển Đông."], ans: 0 },
-      { id: 34, q: "Việc phát triển các mô hình vùng chuyên canh nông nghiệp hữu cơ ở nước ta nhằm hướng tới", opts: ["sự phát triển bền vững.", "bảo vệ rừng đầu nguồn.", "tăng nhanh sản lượng.", "sản xuất tự cung tự cấp."], ans: 0 },
-      { id: 35, q: "Hình thức tổ chức sản xuất nông nghiệp nào sau đây được thực hiện dựa trên sở hữu tư liệu độc lập?", opts: ["Hình thức trang trại.", "Hợp tác xã nông nghiệp.", "Nông trường quốc doanh.", "Doanh nghiệp nhà nước."], ans: 0 },
-      { id: 36, q: "Hình thức tổ chức lãnh thổ nông nghiệp đóng vai trò quan trọng trong việc thúc đẩy sản xuất hàng hóa và liên kết chuỗi giá trị ở nước ta hiện nay là", opts: ["kinh tế hộ gia đình tự cung tự cấp.", "trang trại và vùng chuyên canh.", "hợp tác xã nông nghiệp kiểu cũ.", "các khu bảo tồn thiên nhiên quốc gia."], ans: 1 }
-    ];
+    // Dữ liệu JSON hợp lệ (không xuống dòng trần trong chuỗi)
+    const MCQ_DATA = [{"id":1,"q":"Chăm sóc rừng có vai trò nào sau đây?","opts":["Phủ xanh đất trống, đồi núi trọc.","Hạn chế tác hại của sâu, bệnh đối với cây rừng.","Cung cấp lâm sản phục vụ nhu cầu của con người.","Phòng hộ, bảo vệ môi trường sống."],"ans":1},{"id":2,"q":"Giao rừng, cho thuê rừng, chuyển loại rừng, chuyển mục đích sử dụng rừng sang mục đích khác và thu hồi rừng là hoạt động cơ bản nào của lâm nghiệp?","opts":["Phát triển rừng.","Bảo vệ rừng.","Sử dụng rừng.","Quản lí rừng."],"ans":3},{"id":3,"q":"Nội dung nào dưới đây không thuộc các giải pháp khắc phục suy thoái tài nguyên rừng?","opts":["Tuyên truyền, nâng cao nhận thức về quản lí và bảo vệ rừng.","Kiểm soát suy thoái động, thực vật rừng.","Lập quy hoạch, kế hoạch bảo vệ và phát triển rừng.","Phát triển du lịch sinh thái trong khu bảo vệ nghiêm ngặt của rừng đặc dụng."],"ans":3},{"id":4,"q":"Nhà nước cho tổ chức kinh tế, hộ gia đình, cá nhân thuê rừng để","opts":["săn bắt động vật quý hiếm trong rừng.","sản xuất lâm nghiệp; lâm-nông-ngư nghiệp kết hợp; kinh doanh du lịch.","xây dựng nhà máy, xí nghiệp, phát triển công nghiệp.","xây dựng khu dân cư."],"ans":1},{"id":5,"q":"Trong các hoạt động sau đây, hoạt động nào không phải là bảo vệ rừng?","opts":["Phòng và chữa cháy rừng.","Trừ sinh vật vây hại rừng.","Bảo vệ thực vật, động vật rừng.","Bỏ rừng đầu nguồn để làm thuỷ điện."],"ans":3},{"id":6,"q":"Trong các hoạt động sau đây, hoạt động nào không phải là phát triển rừng?","opts":["Đốt rừng làm nương, rẫy.","Phát triển giống cây lâm nghiệp.","Duy trì diện tích và cấu trúc của rừng.","Thực hiện các biện pháp lâm sinh."],"ans":0},{"id":7,"q":"Cho các nguyên nhân sau:\n(1) Khai thác gỗ không hợp lí; (2) Cho thuê rừng;\n(3) Chặt phá rừng làm nơi chăn thả gia súc; (4) Cháy rừng;\n(5) Đốt rừng làm nương rẫy; (6) Kiểm soát suy thoái các loài quý, hiếm.\nNguyên nhân suy thoái tài nguyên rừng gồm:","opts":["(1), (2), (4), (5).","(1), (3), (4), (5).","(2), (3), (4), (6).","(3), (4), (5), (6)."],"ans":1},{"id":8,"q":"Vì sao việc kiểm soát và quản lí từng loại rừng theo quy chế pháp lí riêng lại là giải pháp quan trọng để ngăn chặn suy thoái rừng?","opts":["Vì mỗi loại rừng có chức năng chủ yếu khác nhau nên cần quy định mức độ bảo vệ và phương thức khai thác phù hợp.","Vì quy chế riêng giúp đồng nhất mọi loại rừng thành rừng sản xuất để tối đa hóa sản lượng gỗ khai thác.","Vì quy chế này cho phép khai thác trắng tất cả các loại rừng khi cây đạt đến độ tuổi thành thục công nghệ.","Vì quy chế riêng giúp giảm bớt chi phí đầu tư trồng rừng phòng hộ và rừng đặc dụng của Nhà nước."],"ans":0},{"id":9,"q":"Các giai đoạn sinh trưởng, phát triển của cây rừng gồm: (1) Giai đoạn thành thục, (2) Giai đoạn non, (3) Giai đoạn già cỗi, (4) Giai đoạn gần thành thục. Thứ tự đúng là:","opts":["(2) → (4) → (1) → (3).","(1) → (2) → (3) → (4).","(1) → (2) → (4) → (3).","(2) → (1) → (4) → (3)."],"ans":0},{"id":10,"q":"Nhận định nào sau đây là đúng khi nói về quy luật sinh trưởng, phát triển của cây rừng?","opts":["Cây rừng ra hoa, đậu quả mạnh nhất ở giai đoạn thành thục.","Sinh trưởng về đường kính và chiều cao ở các giai đoạn là như nhau.","Cây rừng có khả năng ra hoa, kết quả ở giai đoạn còn non.","Sinh trưởng về đường kính và chiều cao đạt cực đại ở giai đoạn gần thành thục."],"ans":0},{"id":11,"q":"Tại sao đối với rừng sản xuất trồng cây gỗ lớn, nên tiến hành khai thác vào cuối giai đoạn thành thục?","opts":["Cây ra hoa đậu quả nhiều nhất và dễ thu hoạch hạt giống tốt.","Cây đạt chất lượng gỗ tốt nhất, mang lại hiệu quả kinh tế cao khi khai thác.","Cây có chiều cao và đường kính đồng đều, thuận lợi cho việc khai thác.","Cây có tốc độ sinh trưởng nhanh nhất và phát triển vượt trội."],"ans":1},{"id":12,"q":"Trà Mi, Trà Bồng là hai vùng từ lâu đã nổi tiếng với việc trồng quế cả về sản lượng lẫn chất lượng cây quế rừng. Người ta chủ yếu thu hoạch vỏ quế, cành quế hay lá để phơi khô hoặc cất tinh dầu. Theo em cây quế nên được khai thác và thu hoạch vào giai đoạn phát triển nào của cây?","opts":["giai đoạn từ hạt nảy mầm đến trước ra hoa lần thứ nhất.","giai đoạn từ 3 - 5 năm kể từ khi cây ra hoa lần thứ nhất.","giai đoạn từ 5 - 10 năm kể từ khi ra hoa lần thứ nhất.","giai đoạn cuối cùng của chu kì sinh trưởng."],"ans":2},{"id":13,"q":"Cây đước thường được trồng ở các khu vực ven biển phân bố dọc từ Quảng Trị đến đồng bằng sông Cửu Long. Đước giúp phục hồi và phát triển các khu rừng phòng hộ ven biển. Theo em, cây đước nên được khai thác và thu hoạch vào giai đoạn nào của cây?","opts":["giai đoạn từ hạt nảy mầm đến trước ra hoa lần thứ nhất.","giai đoạn từ 3 - 5 năm kể từ khi cây ra hoa lần thứ nhất.","giai đoạn từ 5 - 10 năm kể từ khi ra hoa lần thứ nhất.","giai đoạn cuối cùng của chu kì sinh trưởng."],"ans":3},{"id":14,"q":"Giai đoạn thành thục của cây lâm nghiệp là giai đoạn nào sau đây?","opts":["Giai đoạn từ khi hạt nảy mầm đến trước khi cây ra hoa lần thứ nhất.","Giai đoạn từ 3 đến 5 năm kể từ khi cây ra hoa lần thứ nhất.","Giai đoạn từ 5 đến 10 năm kể từ khi cây ra hoa lần thứ nhất.","Giai đoạn cuối cùng của chu kì sinh trưởng và phát triển."],"ans":2},{"id":15,"q":"Biện pháp nào sau đây không có tác dụng bảo vệ tài nguyên rừng?","opts":["Giáo dục pháp luật về bảo vệ rừng.","Xây dựng các khu bảo tồn thiên nhiên.","Phòng chống cháy rừng.","Mở rộng diện tích trồng cây ăn quả trên đất rừng."],"ans":3},{"id":16,"q":"Hoạt động nào dưới đây không thuộc các biện pháp chăm sóc rừng?","opts":["Gieo hạt.","Trồng dặm.","Làm cỏ.","Tỉa thưa, tỉa cành."],"ans":0},{"id":17,"q":"Nội dung nào sau đây không thuộc nhiệm vụ của chủ rừng đối với công tác bảo vệ rừng?","opts":["Trực tiếp xử lí các vụ vi phạm pháp luật về lâm nghiệp.","Bảo vệ thực vật rừng, động vật rừng, hệ sinh thái rừng.","Chủ động thực hiện phòng, trừ sinh vật gây hại rừng.","Theo dõi diễn biến rừng theo quy định của pháp luật."],"ans":0},{"id":18,"q":"Khai thác rừng bền vững có nhiệm vụ nào dưới đây?","opts":["Tuyên truyền, giáo dục ý thức bảo vệ rừng cho cộng đồng.","Ứng dụng khoa học, công nghệ trong quản lý và giám sát rừng.","Đảm bảo hài hòa giữa lợi ích kinh tế và bảo vệ môi trường.","Tăng cường phổ biến pháp luật, kiểm tra và xử lý vi phạm."],"ans":2},{"id":19,"q":"Phương thức khai thác nào chỉ chặt hạ các cây đã thành thục, giữ lại những cây còn non, cây có phẩm chất tốt và sức sống mạnh?","opts":["Khai thác trắng.","Khai thác dần.","Khai thác chọn.","Khai thác tận dụng."],"ans":2},{"id":20,"q":"Trong khai thác tài nguyên rừng, phương thức khai thác nào sau đây không áp dụng ở những nơi có độ dốc cao, lượng mưa nhiều?","opts":["Khai thác chọn.","Khai thác trắng.","Khai thác tự do.","Khai thác dần."],"ans":1},{"id":21,"q":"Đâu không phải biện pháp bảo vệ tài nguyên rừng?","opts":["Nâng cao ý thức bảo vệ rừng.","Trồng rừng.","Đốt rừng làm nương rẫy.","Phòng chống cháy rừng."],"ans":2},{"id":22,"q":"Đâu không phải là mục đích của xây dựng các khu bảo tồn thiên nhiên?","opts":["Bảo vệ tính vẹn nguyên của hệ sinh thái.","Bảo tồn đa dạng sinh học, giáo dục môi trường.","Bảo vệ nguồn gene sinh vật, đặc biệt là nguồn gene sinh vật quý hiếm.","Khai thác gỗ và động vật quý hiếm trong rừng."],"ans":3},{"id":23,"q":"Trồng rừng, cây xanh ở khu vực đô thị và nông thôn sẽ tạo ra nguồn gỗ cung cấp cho nhu cầu của con người, do đó","opts":["giảm nhu cầu khai thác gỗ từ rừng.","tăng nhu cầu khai thác gỗ từ rừng.","giảm nhu cầu săn bắt động vật rừng.","tăng nhu cầu săn bắt động vật rừng."],"ans":0},{"id":24,"q":"Cho các nhận định về vai trò của thuỷ sản:\n(1) Cung cấp thực phẩm cho tiêu dùng trong nước và xuất khẩu.\n(2) Phát triển kinh tế, tạo công ăn việc làm cho người lao động.\n(3) Cung cấp thịt, cá, trứng, sữa cho con người.\n(4) Đảm bảo an ninh quốc phòng và chủ quyền biển đảo.\n(5) Cung cấp nguyên liệu cho chế biến và xuất khẩu.\nNhận định nào là đúng?","opts":["(1), (2), (4), (5).","(1), (3), (4), (5).","(1), (2), (3), (4).","(2), (3), (4), (5)."],"ans":0},{"id":25,"q":"Vì sao nuôi trồng theo tiêu chuẩn VietGAP, thuỷ sản sẽ đủ tiêu chuẩn để xuất khẩu ra quốc tế?","opts":["Tạo ra các sản phẩm thủy sản có kích cỡ và khối lượng đồng đều.","Tạo ra các sản phẩm thủy sản đáp ứng tiêu chí an toàn vệ sinh thực phẩm.","Tạo ra các sản phẩm thủy sản bảo đảm độ tươi ngon khi thu hoạch.","Tạo ra các sản phẩm thủy sản có hàm lượng dinh dưỡng ổn định."],"ans":1},{"id":26,"q":"Xu hướng phát triển của nuôi trồng và khai thác thủy sản ở Việt Nam và trên thế giới là:","opts":["giảm sản lượng khai thác, tăng sản lượng nuôi trồng.","giảm sản lượng khai thác, giảm sản lượng nuôi trồng.","tăng sản lượng khai thác, tăng sản lượng nuôi trồng.","tăng sản lượng khai thác, giảm sản lượng nuôi trồng."],"ans":0},{"id":27,"q":"Nhận định nào sau đây không đúng khi nói về vai trò của thủy sản?","opts":["Cung cấp nguồn thực phẩm giàu protein cho con người.","Phát triển kinh tế, tạo công ăn việc làm cho người lao động.","Khẳng định chủ quyền biển đảo và an ninh quốc phòng.","Cung cấp nguyên liệu chính cho ngành công nghiệp luyện kim."],"ans":3},{"id":28,"q":"Người lao động trong ngành thủy sản cần có yêu cầu cơ bản nào sau đây?","opts":["Có khả năng sử dụng các thiết bị, máy móc trong chế biến nông sản.","Có kiến thức, kỹ năng cơ bản về ngành nghề thủy sản.","Có sức khỏe tốt, chăm chỉ và có trách nhiệm cao trong trồng trọt.","Có kiến thức, kỹ năng cơ bản về ngành nghề khai thác gỗ."],"ans":1},{"id":29,"q":"Nước nuôi có màu nào sau đây phù hợp cho ao nuôi cá nước ngọt?","opts":["Vàng nâu.","Xanh nõn chuối.","Xanh rêu.","Đỏ gạch."],"ans":1},{"id":30,"q":"Yếu tố nào là quan trọng nhất trong các yếu tố ảnh hưởng đến môi trường nuôi thủy sản?","opts":["Thời tiết.","Tính lưu động của nước.","Nguồn nước.","Quy trình nuôi thủy sản."],"ans":2},{"id":31,"q":"Vì sao những ao nuôi cá nước chảy ở vùng đồi núi luôn có hàm lượng oxygen hoà tan cao mà không cần sử dụng sục khí?\n(1) Nước thường chảy từ các khe suối, tiếp xúc trực tiếp với không khí.\n(2) Nước chảy liên tục giúp cung cấp oxygen mới.\n(3) Vùng miền núi có địa hình dốc giúp nước chảy nhanh hơn, tăng trao đổi khí.\n(4) Dòng nước chảy yếu giúp tăng lượng carbon dioxide hoà tan trong ao.\n(5) Vùng miền núi thường có nhiệt độ thấp hơn đồng bằng giúp tăng khả năng hoà tan oxygen.\nCác nhận định đúng là:","opts":["(1), (2), (3), (4).","(1), (3), (4), (5).","(2), (3), (4), (5).","(1), (2), (3), (5)."],"ans":3},{"id":32,"q":"Hàm lượng NH3 cho phép trong nước nuôi thuỷ sản phải nhỏ hơn","opts":["5 mg/L.","0,5 mg/L.","50 mg/L.","0,05 mg/L."],"ans":3},{"id":33,"q":"Vì sao nhiệt độ của nước nuôi thuỷ sản lại ảnh hưởng trực tiếp đến hô hấp, tiêu hoá, sinh sản,… của động vật thuỷ sản?","opts":["Nhiệt độ nước ảnh hưởng đến tốc độ trao đổi chất và hoạt động của các enzyme.","Nhiệt độ nước ảnh hưởng đến các yếu tố khác trong nước như oxygen hoà tan, pH,..","Nhiệt độ nước ảnh hưởng đến độ trong và màu nước.","Nhiệt độ nước ảnh hưởng đến thức ăn của thuỷ sản."],"ans":0},{"id":34,"q":"Trong quá trình nuôi, người nuôi định kì đo độ mặn, độ pH, hàm lượng oxygen hoà tan và hàm lượng NH3 trong môi trường nuôi thuỷ sản, đây là biện pháp quản lí thuộc phạm vi nào?","opts":["Quản lí các yếu tố thuỷ sinh.","Quản lí các yếu tố thuỷ vực.","Quản lí các yếu tố thuỷ lí.","Quản lí các yếu tố thuỷ hoá."],"ans":3},{"id":35,"q":"Bác Hoà là chủ nuôi của một ao tôm. Để giải quyết vấn đề ở ao, bác Hoà đã:\n- Tăng cường sục khí: Bật quạt nước, máy sục khí\n- Thay nước: Bơm nước mới vào ao\n- Giảm mật độ nuôi: Giảm số lượng tôm trong ao\n- Sử dụng chế phẩm sinh học phân hủy thức ăn thừa và tảo.\nVậy ao nuôi tôm nhà bác Hoà đang gặp vấn đề gì?","opts":["Lượng NO2 trong ao quá thấp.","Lượng NH3 trong nước quá thấp.","Lượng Oxygen trong nước quá thấp.","Lượng H2S trong nước quá thấp."],"ans":2},{"id":36,"q":"Hai ngày hôm nay, ao nuôi tôm hùm theo tiêu chuẩn VietGAP nhà bà Lan có hiện tượng mặt nước nổi váng, xuất hiện bọt nước li ti, màu nước thay đổi do mật độ tảo cao. Biện pháp nào sau đây không được áp dụng?","opts":["Thay thế một phần nước bề mặt.","Sử dụng hóa chất diệt tảo phù hợp.","Sục khí hoặc quạt nước.","Sử dụng mái che và chiếu đèn."],"ans":3},{"id":37,"q":"Ta xác định sinh vật phù du trong nước bằng dụng cụ thí nghiệm nào?","opts":["Kính lúp.","Lam kính.","Kính hiển vi quang học.","Kính thiên văn."],"ans":2},{"id":38,"q":"Đâu không phải lý do dẫn đến việc thay nước ao sau mỗi vụ nuôi thuỷ sản?","opts":["Phòng ngừa dịch bệnh.","Loại bỏ chất thải, bổ sung oxygen.","Cung cấp chất dinh dưỡng.","Nước ao sau khi thay trong hơn."],"ans":3},{"id":39,"q":"Mật độ của các cây thuỷ sinh quá cao sẽ dẫn đến hậu quả gì?","opts":["Tăng lượng vi sinh vật gây hại cho con nuôi.","Cạnh tranh oxygen hoà tan với thuỷ sản, các thực vật bao phủ bề mặt nước ngăn cản oxygen khuếch tán vào nước.","Cạnh tranh thức ăn và oxygen của con nuôi.","Tăng ô nhiễm nguồn nước."],"ans":1},{"id":40,"q":"Khi phân tích các yếu tố ảnh hưởng đến môi trường nuôi thủy sản, nhận định nào sau đây là đúng?","opts":["Áp suất khí quyển và độ ẩm không khí không phải là yếu tố thời tiết tác động đến môi trường nuôi.","Nhiệt độ môi trường thay đổi làm biến đổi tốc độ bốc hơi nước và nồng độ chất hòa tan trong nước.","Đặc điểm thổ nhưỡng ở các vùng địa lí khác nhau chỉ ảnh hưởng gián tiếp đến môi trường nước nuôi.","Mưa bão chỉ làm thay đổi tính lưu động nguồn nước mà không tác động đến các chất hòa tan trong nước."],"ans":1}];
 
-    // Phần II: 9 câu Đúng / Sai (D = true, S = false)
-    const PART2 = [
-      {
-        id: 1,
-        passage: "Cùng với gió mùa Đông Bắc, trong mùa đông ở nước ta còn có sự hoạt động của Tín phong bán cầu Bắc. Ở miền Bắc, Tín phong hoạt động đan xen giữa các đợt gió mùa Đông Bắc. Ở miền Nam, Tín phong thổi theo hướng đông bắc chiếm ưu thế, đây là nguyên nhân chính làm cho phía tây dãy Trường Sơn Nam và Nam Bộ có mùa khô kéo dài.",
-        items: [
-          { key: "a", text: "Hoạt động của gió mùa Đông Bắc và Tín phong là nguyên nhân chính tạo nên sự khác biệt về thời tiết giữa 2 miền Bắc - Nam.", ans: true },
-          { key: "b", text: "Từ tháng XI đến tháng IV năm sau, thời tiết ở miền Bắc nước ta lạnh, ít mưa là do sự hoạt động đồng thời của cả gió mùa Đông Bắc và Tín phong bán cầu Bắc.", ans: false },
-          { key: "c", text: "Miền Nam nước ta không có mùa Đông chủ yếu do Tín phong bán cầu Bắc hoạt động mạnh.", ans: false },
-          { key: "d", text: "Sự thay đổi nhiệt độ theo chiều Bắc - Nam và sự tồn tại của Tín phong bán cầu Bắc ở nước ta là biểu hiện của quy luật địa đới.", ans: true }
-        ]
-      },
-      {
-        id: 2,
-        passage: "Nước ta có nhiều điều kiện thuận lợi cho việc khai thác và nuôi trồng thủy sản. Vùng biển với hơn 2000 loài cá, nhiều loài giáp xác, thân mềm và rong biển, trong đó có nhiều loài có giá trị kinh tế cao; vùng ven biển có nhiều vụng, vịnh, đầm phá, cửa sông. Giá trị sản xuất cũng như sản lượng thủy sản ngày càng có xu hướng tăng, trong đó nuôi trồng thủy sản chiếm hơn 50% sản lượng toàn ngành.",
-        items: [
-          { key: "a", text: "Sản lượng khai thác thủy sản lớn hơn sản lượng nuôi trồng thủy sản.", ans: false },
-          { key: "b", text: "Sản lượng thủy sản nuôi trồng ngày càng tăng chủ yếu do đã kiểm soát dịch bệnh, tăng nhanh diện tích nuôi trồng và phổ biến hình thức nuôi theo phương pháp truyền thống.", ans: false },
-          { key: "c", text: "Vùng biển nước ta có nguồn lợi hải sản khá phong phú, đa dạng.", ans: true },
-          { key: "d", text: "Sản lượng thủy sản khai thác tăng do sử dụng phần lớn phương tiện hiện đại, tập trung khai thác nội địa và ven bờ.", ans: false }
-        ]
-      },
-      {
-        id: 3,
-        passage: "\"Việt Nam là quốc gia đông dân, đứng thứ 3 trong khu vực Đông Nam Á và thứ 15 trên thế giới (năm 2021). Trong những năm qua, tỉ lệ gia tăng dân số của nước ta có xu hướng giảm nhưng mỗi năm dân số vẫn tăng thêm khoảng 1 triệu người. Cơ cấu dân số theo tuổi đang có sự biến đổi mạnh mẽ theo hướng già hóa.\"",
-        items: [
-          { key: "a", text: "Nước ta có quy mô dân số lớn và đứng thứ ba trong khu vực Đông Nam Á.", ans: true },
-          { key: "b", text: "Tỉ lệ gia tăng dân số giảm nhưng số dân tăng thêm hằng năm vẫn lớn chủ yếu do quy mô dân số nước ta đông.", ans: true },
-          { key: "c", text: "Xu hướng già hóa dân số ở nước ta hiện nay là kết quả của việc tỉ suất sinh giảm và tuổi thọ trung bình ngày càng tăng.", ans: true },
-          { key: "d", text: "Quy mô dân số đông và đang già hóa đặt ra thách thức chủ yếu cho nước ta là thiếu hụt trầm trọng nguồn lao động phổ thông ngay trong giai đoạn hiện nay.", ans: false }
-        ]
-      },
-      {
-        id: 4,
-        passage: "Cho bảng số liệu sau:",
-        table: {
-          caption: "Tổng sản phẩm trong nước (GDP) theo giá thực tế phân theo khu vực kinh tế nước ta, giai đoạn 2012 - 2024 (Đơn vị: Nghìn tỷ đồng)",
-          headers: ["Khu vực / Năm", "2012", "2015", "2020", "2024"],
-          rows: [
-            ["Tổng số", "4073,8", "5191,3", "8044,4", "11510,3"],
-            ["Nông, lâm nghiệp và thủy sản", "659,9", "751,4", "1018", "1384,6"],
-            ["Công nghiệp và xây dựng", "1460,9", "1778,9", "2955,8", "4318,2"],
-            ["Dịch vụ", "1593,6", "2190,4", "3365,1", "4875,1"],
-            ["Thuế sản phẩm trừ trợ cấp sản phẩm", "359,4", "470,6", "705,5", "932,4"]
-          ],
-          source: "(Nguồn: Cục Thống kê Việt Nam, năm 2025)"
-        },
-        items: [
-          { key: "a", text: "Tổng sản phẩm trong nước (GDP) của nước ta tăng liên tục trong giai đoạn 2012 - 2024.", ans: true },
-          { key: "b", text: "Khu vực nông, lâm nghiệp và thủy sản luôn có giá trị nhỏ nhất.", ans: true },
-          { key: "c", text: "Cơ cấu GDP của nước ta chuyển dịch tích cực theo hướng công nghiệp hóa, hiện đại hóa.", ans: true },
-          { key: "d", text: "Biểu đồ cột là dạng biểu đồ thích hợp nhất để thể hiện quy mô GDP phân theo khu vực kinh tế nước ta, giai đoạn 2012 - 2024.", ans: false }
-        ]
-      },
-      {
-        id: 5,
-        passage: "Quanh năm gió Tín phong thổi trên lãnh thổ nước ta và biển Đông, nhưng tùy mùa mà tính chất của nó có thay đổi. Gió Tín phong có dạng độc lập nhất vào mùa xuân, khi hai luồng gió mùa đều yếu, khi đó nó xuất phát từ rìa tây nam của cao áp Thái Bình Dương và có hướng đông nam rõ rệt. Trong mùa hè, gió Tín phong thường thổi xen kẽ với các đợt gió mùa tây nam. Sang thu - đông, gió Tín phong thường phụ thuộc vào cao áp Xi-bia và thổi theo hướng đông bắc.",
-        items: [
-          { key: "a", text: "Gió Tín phong bán cầu Bắc hoạt động quanh năm trên lãnh thổ nước ta.", ans: true },
-          { key: "b", text: "Do tác động của Tín phong bán cầu Bắc, vào mùa đông ở miền Bắc thường xuất hiện những ngày nắng ấm xen kẽ những ngày thời tiết âm u.", ans: true },
-          { key: "c", text: "Tín phong bán cầu Bắc là nguyên nhân chủ yếu gây ra mùa khô cho khu vực cao nguyên phía tây Nam Trung Bộ và Nam Bộ.", ans: true },
-          { key: "d", text: "Gió Tín phong kết hợp với hoạt động của dải hội tụ gây nên sự phân hóa mưa - khô ở hai sườn dãy Trường Sơn của nước ta.", ans: false }
-        ]
-      },
-      {
-        id: 6,
-        passage: "Cho bảng số liệu sau:",
-        table: {
-          caption: "Cơ cấu lao động có việc làm phân theo khu vực kinh tế của nước ta, giai đoạn 2010 – 2021 (Đơn vị: %)",
-          headers: ["Năm", "Nông, lâm nghiệp và thủy sản", "Công nghiệp và xây dựng", "Dịch vụ"],
-          rows: [
-            ["2010", "48,6", "21,7", "29,7"],
-            ["2015", "43,6", "23,1", "33,3"],
-            ["2021", "29,1", "33,1", "37,8"]
-          ],
-          source: ""
-        },
-        items: [
-          { key: "a", text: "Giai đoạn 2010 – 2021, tỉ trọng lao động ở khu vực nông, lâm nghiệp và thủy sản có xu hướng giảm.", ans: true },
-          { key: "b", text: "Tỉ trọng lao động khu vực dịch vụ luôn chiếm cao nhất trong suốt giai đoạn 2010 – 2021.", ans: false },
-          { key: "c", text: "Sự chuyển dịch cơ cấu lao động theo ngành kinh tế ở nước ta phản ánh kết quả của quá trình công nghiệp hóa, hiện đại hóa đất nước.", ans: true },
-          { key: "d", text: "Để tiếp tục giảm tỉ trọng lao động ở khu vực nông, lâm nghiệp và thủy sản một cách bền vững, giải pháp trọng tâm là thu hút đầu tư phát triển công nghiệp và dịch vụ ở nông thôn gắn với đào tạo nghề.", ans: true }
-        ]
-      },
-      {
-        id: 7,
-        passage: "Ngành trồng cây công nghiệp ở nước ta đang được phát triển theo chiều sâu, gắn với công nghiệp chế biến và tiêu thụ sản phẩm, nhiều sản phẩm có sức cạnh tranh cao trên thị trường trong nước và quốc tế. Năm 2024, diện tích gieo trồng cây công nghiệp chiếm 17,9% tổng diện tích gieo trồng các loại cây trồng. Việt Nam là quốc gia xuất khẩu cà phê, hồ tiêu và điều hàng đầu thế giới.",
-        items: [
-          { key: "a", text: "Cây công nghiệp là nhóm cây trồng có đóng góp quan trọng vào giá trị xuất khẩu của ngành nông nghiệp.", ans: true },
-          { key: "b", text: "Sự phát triển bền vững của cây công nghiệp lâu năm đòi hỏi sự liên kết chặt chẽ giữa vùng nguyên liệu và nhà máy chế biến.", ans: true },
-          { key: "c", text: "Nước ta phát triển cây công nghiệp chủ yếu dựa vào việc mở rộng tối đa diện tích canh tác sang các vùng đất mới.", ans: false },
-          { key: "d", text: "Việc tham gia vào các chuỗi giá trị toàn cầu giúp nâng cao vị thế và giá trị của nông sản xuất khẩu Việt Nam.", ans: true }
-        ]
-      },
-      {
-        id: 8,
-        passage: "\"Ngành thủy sản nước ta có nhiều điều kiện thuận lợi để phát triển cả khai thác và nuôi trồng. Những năm gần đây, sản lượng thủy sản nuôi trồng tăng nhanh hơn sản lượng khai thác và chiếm tỉ trọng ngày càng cao trong tổng sản lượng thủy sản của cả nước.\"",
-        items: [
-          { key: "a", text: "Sản lượng thủy sản nuôi trồng của nước ta hiện nay chiếm tỉ trọng cao hơn sản lượng thủy sản khai thác.", ans: true },
-          { key: "b", text: "Nuôi trồng thủy sản phát triển mạnh chủ yếu nhờ diện tích mặt nước rộng, thị trường tiêu thụ mở rộng và ứng dụng khoa học – công nghệ.", ans: true },
-          { key: "c", text: "Hoạt động khai thác thủy sản xa bờ được đẩy mạnh nhằm nâng cao hiệu quả kinh tế và góp phần bảo vệ chủ quyền biển đảo.", ans: true },
-          { key: "d", text: "Giải pháp quan trọng nhất để ngành thủy sản nước ta phát triển bền vững và đáp ứng tiêu chuẩn xuất khẩu sang các thị trường lớn là tận dụng tối đa nguồn lợi ven bờ để tăng nhanh sản lượng đánh bắt.", ans: false }
-        ]
-      },
-      {
-        id: 9,
-        passage: "Khoa học - công nghệ được ứng dụng trong nhiều khâu sản xuất: lai tạo giống cây trồng, vật nuôi có năng suất, chất lượng cao; kĩ thuật tiên tiến được sử dụng trong canh tác, thu hoạch, chế biến và bảo quản sản phẩm, ... tạo ra các sản phẩm an toàn, có giá trị cao.",
-        items: [
-          { key: "a", text: "Năng suất các sản phẩm nông nghiệp của nước ta hiện nay nâng cao do áp dụng khoa học kĩ thuật vào sản xuất.", ans: true },
-          { key: "b", text: "Đồng bằng sông Hồng có năng suất lúa và các sản phẩm nông nghiệp khác cao do trình độ thâm canh cao.", ans: true },
-          { key: "c", text: "Các dịch vụ về giống, thú y có nhiều tiến bộ giúp tăng hiệu quả của ngành chăn nuôi.", ans: true },
-          { key: "d", text: "Công nghiệp chế biến gắn với nông nghiệp là giải pháp bắt buộc để nâng cao hiệu quả nông nghiệp ở tất cả các vùng.", ans: false }
-        ]
-      }
-    ];
+    const ESSAY_DATA = [{"q":"Câu 1: Cho danh sách các loài thủy sản sau: ốc nhồi, tôm thẻ chân trắng, cá lóc đồng, cá rô phi vằn, tôm sú, cá hồi vân, cá chép Việt Nam, cá trê phi. Hãy phân loại các loài thủy sản trên thành hai nhóm thủy sản bản địa và thủy sản nhập nội.","a":"- Nhóm thủy sản bản địa: ốc nhồi, cá lóc đồng, tôm sú, cá chép Việt Nam.\n- Nhóm thủy sản nhập nội: tôm thẻ chân trắng, cá rô phi vằn, cá hồi vân, cá trê phi."},{"q":"Câu 2: Cho danh sách các loài thủy sản sau: tôm càng xanh, cá nheo Mĩ, cá basa, cá tầm, ếch đồng, cá chim trắng nước ngọt, cá mè trắng Việt Nam, ốc bươu vàng. Hãy phân loại các loài thủy sản trên thành hai nhóm thủy sản bản địa và thủy sản nhập nội.","a":"- Nhóm thủy sản bản địa: tôm càng xanh, cá basa, ếch đồng, cá mè trắng Việt Nam.\n- Nhóm thủy sản nhập nội: cá nheo Mĩ, cá tầm, cá chim trắng nước ngọt, ốc bươu vàng."},{"q":"Câu 3: Một hộ gia đình nuôi tôm thẻ chân trắng thâm canh với mật độ cao. Sau một đợt nắng nóng kéo dài, chiều tối xuất hiện mưa rào lớn làm nước ao đột ngột chuyển từ màu xanh đậm sang màu xám đục, có mùi tanh hôi và bọt trắng nổi nhiều trên mặt nước. Sáng sớm hôm sau, tôm có hiện tượng nổi đầu, dạt vào bờ và chết rải rác.\na) Giải thích nguyên nhân dẫn đến hiện tượng trên.\nb) Đề xuất quy trình xử lí khẩn cấp để cứu đàn tôm và ngăn chặn rủi ro tái diễn trong tương lai.","a":"a) Giải thích nguyên nhân:\n- Nắng nóng kéo dài kết hợp mật độ nuôi cao (dư thừa thức ăn, chất thải) làm tảo phát triển quá mức (tảo nở hoa). Mưa lớn đột ngột làm thay đổi nhiệt độ, độ mặn và pH, gây sốc khiến tảo chết hàng loạt, nước chuyển màu xám đục, có bọt.\n- Xác tảo chết phân hủy mạnh tiêu tốn lượng lớn oxygen hòa tan, đồng thời sinh ra các khí độc như NH3, H2S làm tôm bị ngạt, nhiễm độc, nổi đầu và chết.\n\nb) Đề xuất quy trình xử lí:\n- Xử lí khẩn cấp: Chạy tối đa hệ thống quạt nước/sục khí đáy để tăng cường oxygen hòa tan; ngừng cho ăn ngay lập tức; thay bớt một phần nước tầng đáy và sử dụng chế phẩm sinh học để phân hủy nhanh xác tảo, giảm khí độc.\n- Phòng ngừa bền vững: Thường xuyên kiểm tra các chỉ tiêu môi trường (pH, độ kiềm, oxygen hòa tan) trước và sau mưa; bón vôi nông nghiệp quanh bờ trước khi mưa để ổn định pH; quản lí chặt lượng thức ăn và sử dụng định kì men vi sinh để kiểm soát mật độ tảo."},{"q":"Câu 4: Vào những ngày nắng nóng gay gắt giữa mùa hè, một ao nuôi cá tra thâm canh có độ sâu mực nước 2,5 m xuất hiện tình trạng: tầng nước mặt rất nóng (34–35°C) và trong suốt, trong khi tầng nước đáy lạnh hơn nhiều (26–27°C). Buổi chiều tối, chủ ao bật hệ thống quạt nước công suất lớn để làm mát cho cá nhưng chỉ sau 1 giờ, cá bắt đầu nổi đầu hàng loạt và có dấu hiệu ngạt thở.\na) Giải thích nguyên nhân dẫn đến hiện tượng phân tầng nhiệt độ và lí do bật quạt nước vào chiều tối lại khiến cá bị nổi đầu.\nb) Đề xuất quy trình quản lí môi trường nuôi thủy sản trong những ngày nắng nóng.","a":"a) Giải thích nguyên nhân:\n- Ban ngày nắng gắt làm nước tầng mặt nóng lên nhanh chóng, khối lượng riêng giảm (nước nhẹ hơn) nên nổi lên trên, ngăn cản sự đối lưu với nước lạnh và nặng hơn ở tầng đáy, tạo nên hiện tượng phân tầng nhiệt độ.\n- Tầng đáy không được trao đổi khí lâu ngày bị cạn kiệt oxygen và tích tụ nhiều khí độc (H2S, NH3). Khi bật quạt nước đột ngột vào chiều tối, dòng đối lưu cưỡng bức xáo trộn mạnh đẩy khối nước đáy thiếu oxygen và giàu khí độc lên tầng mặt, gây ngạt thở cho toàn bộ đàn cá.\n\nb) Đề xuất quy trình xử lí:\n- Vận hành quạt khí đúng thời điểm: Phải chạy quạt nước/sục khí đáy ngay từ giữa trưa (lúc nắng nóng nhất, từ 11h–15h) để phá vỡ sự phân tầng nhiệt độ sớm, giúp nhiệt độ và oxygen phân bố đều từ mặt xuống đáy.\n- Điều chỉnh chế độ chăm sóc và mực nước: Duy trì mực nước ao hợp lí (1,5–1,8 m), có thể dùng lưới che nắng một phần diện tích ao; giảm 30–50% lượng thức ăn vào những ngày nắng đỉnh điểm để hạn chế chất thải phân hủy ở tầng đáy."}];
 
-    // Phần III: 11 câu trả lời ngắn
-    const PART3 = [
-      {
-        id: 1,
-        q: "Căn cứ vào bảng số liệu trên, hãy cho biết chênh lệch tốc độ tăng trưởng năm 2024 so với năm 2020 giữa số lượng lợn và số lượng gia cầm ở nước ta là bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
-        table: {
-          caption: "Số lượng lợn và gia cầm của nước ta năm 2020 và năm 2024",
-          headers: ["Năm", "2020", "2024"],
-          rows: [
-            ["Lợn (nghìn con)", "23202,8", "26519,4"],
-            ["Gia cầm (triệu con)", "524,2", "584,1"]
-          ],
-          source: "(Nguồn: Cục Thống kê Việt Nam, năm 2024)"
-        },
-        ans: "2,9"
-      },
-      {
-        id: 2,
-        q: "Năm 2024, nước ta có sản lượng thủy sản khai thác là 3,84 triệu tấn và sản lượng thủy sản nuôi trồng là 5,82 triệu tấn. Hãy cho biết tỉ trọng sản lượng thủy sản nuôi trồng trong tổng sản lượng thủy sản của nước ta năm 2024 là bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
-        ans: "60,2"
-      },
-      {
-        id: 3,
-        q: "Năm 2024, lực lượng lao động từ 15 tuổi trở lên của nước ta là 53,6 triệu người, trong đó số lao động có việc làm là 43,0 triệu người. Hãy tính tỉ lệ thất nghiệp của lực lượng lao động nước ta năm 2024 (làm tròn kết quả đến một chữ số thập phân của %).",
-        ans: "19,8"
-      },
-      {
-        id: 4,
-        q: "Căn cứ vào bảng số liệu trên, hãy cho biết bình quân GDP/người của nước ta năm 2024 so với năm 2021 tăng thêm bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
-        table: {
-          caption: "Dân số và tổng sản phẩm trong nước (GDP) theo giá hiện hành của nước ta năm 2021 và 2024",
-          headers: ["Năm", "Dân số (triệu người)", "Tổng sản phẩm trong nước (tỉ đồng)"],
-          rows: [
-            ["2021", "98,5", "8 487 475,6"],
-            ["2024", "101,3", "11 511 867,2"]
-          ],
-          source: "(Nguồn: Cục Thống kê Việt Nam, năm 2025)"
-        },
-        ans: "31,9"
-      },
-      {
-        id: 5,
-        q: "Sản lượng thủy sản khai thác biển của nước ta năm 2010 và năm 2024 lần lượt là 2220,0 nghìn tấn và 3642,9 nghìn tấn. Hãy cho biết sản lượng thủy sản khai thác biển của nước ta năm 2024 so với năm 2010 tăng thêm bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
-        ans: "64,1"
-      },
-      {
-        id: 6,
-        q: "Năm 2023, giá trị sản xuất ngành thủy sản nước ta đạt 206,6 nghìn tỉ đồng, trong đó giá trị sản xuất nuôi trồng thủy sản đạt 152,9 nghìn tỉ đồng. Tính tỉ trọng giá trị sản xuất khai thác thủy sản trong tổng giá trị sản xuất ngành thủy sản năm 2023 (làm tròn kết quả đến một chữ số thập phân của %).",
-        ans: "26,0"
-      },
-      {
-        id: 7,
-        q: "Sản lượng thuỷ sản nước ta năm 2024 là 9,66 triệu tấn. Trong đó tỉ trọng sản lượng nuôi trồng chiếm 60,2%. Hãy cho biết sản lượng thuỷ sản khai thác năm 2024 của nước ta là bao nhiêu triệu tấn? (làm tròn kết quả đến một chữ số thập phân).",
-        ans: "3,8"
-      },
-      {
-        id: 8,
-        q: "Sản lượng gỗ khai thác năm 2020 là 17178,93 nghìn m3, năm 2024 là 23968,30 nghìn m3. Hãy cho biết tốc độ tăng trưởng sản lượng gỗ khai thác của nước ta năm 2024 so với năm 2020 là bao nhiêu phần trăm (coi năm 2020 = 100%)? (làm tròn kết quả đến hàng đơn vị).",
-        ans: "140"
-      },
-      {
-        id: 9,
-        q: "Năm 2024 sản lượng thủy sản khai thác của nước ta đạt 3,84 triệu tấn và nuôi trồng là 5,82 triệu tấn. Hãy cho biết năm 2024 tỉ trọng sản lượng thủy sản nuôi trồng của nước ta cao hơn tỉ trọng sản lượng khai thác bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
-        ans: "20,5"
-      },
-      {
-        id: 10,
-        q: "Diện tích cây công nghiệp hàng năm của nước ta năm 2015 và năm 2024 lần lượt là 676,8 nghìn ha và 420,1 nghìn ha. Hãy cho biết, năm 2024 so với năm 2015 diện tích cây công nghiệp hàng năm của nước ta giảm bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
-        ans: "37,9"
-      },
-      {
-        id: 11,
-        q: "Năm 2024, tổng diện tích trồng cây công nghiệp lâu năm nước ta là 2168,8 nghìn ha, trong đó diện tích cây cà phê là 731,9 nghìn ha. Hãy cho biết tỉ trọng diện tích cây cà phê trong tổng diện tích trồng cây công nghiệp lâu năm của nước ta năm 2024 là bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
-        ans: "33,7"
-      }
-    ];
-
-    // Phần IV: 6 câu Tự luận
-    const PART4 = [
-      "Câu 1: Giải thích nguyên nhân tỉ lệ gia tăng dân số của nước ta giảm những năm gần đây nhưng số dân tăng thêm vẫn lớn.",
-      "Câu 2: Nguyên nhân dân cư nước ta phân bố chưa hợp lí. Phân tích được tác động của dân số đông.",
-      "Câu 3: Phân tích được ý nghĩa của thời kì cơ cấu dân số vàng của nước ta.",
-      "Câu 4: Giải thích được nguyên nhân tăng tỉ trọng ngành chăn nuôi.",
-      "Câu 5: Giải thích được thế mạnh phát triển cây công nghiệp ở Trung du miền núi phía Bắc.",
-      "Câu 6: Giải thích được thế mạnh phát triển cây lương thực ở Đồng bằng sông Cửu Long."
-    ];
-
-    // State
     let state = {
-      mode: "exam", // 'exam' | 'practice'
-      order1: PART1.map(x => x.id),
-      order2: PART2.map(x => x.id),
-      order3: PART3.map(x => x.id),
-      p1: {}, // { id: optIdx }
-      p2: {}, // { id: { a: bool, b: bool, c: bool, d: bool } }
-      p3: {}, // { id: { val: string, checked: bool } }
-      p4: {}, // { idx: string }
+      mode: "exam",
       submitted: false,
       timeLeft: EXAM_DURATION_SEC,
-      timerPaused: false
+      timerPaused: false,
+      order: MCQ_DATA.map(function (x) { return x.id; }),
+      picks: {},
+      essays: {}
     };
 
     let timerHandle = null;
@@ -1113,45 +716,35 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
+        if (parsed && Array.isArray(parsed.order) && parsed.order.length === MCQ_DATA.length) {
           state = {
-            ...state,
-            ...parsed,
-            order1: Array.isArray(parsed.order1) && parsed.order1.length === PART1.length ? parsed.order1 : PART1.map(x => x.id),
-            order2: Array.isArray(parsed.order2) && parsed.order2.length === PART2.length ? parsed.order2 : PART2.map(x => x.id),
-            order3: Array.isArray(parsed.order3) && parsed.order3.length === PART3.length ? parsed.order3 : PART3.map(x => x.id)
+            mode: parsed.mode === "practice" ? "practice" : "exam",
+            submitted: Boolean(parsed.submitted),
+            timeLeft: typeof parsed.timeLeft === "number" ? parsed.timeLeft : EXAM_DURATION_SEC,
+            timerPaused: Boolean(parsed.timerPaused),
+            order: parsed.order,
+            picks: parsed.picks || {},
+            essays: parsed.essays || {}
           };
         }
       } catch (e) {}
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const t = a[i]; a[i] = a[j]; a[j] = t;
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
       }
       return a;
-    }
-
-    function normalizeNum(str) {
-      return String(str || "").trim().replace(/\s+/g, "").replace(",", ".");
-    }
-
-    function isShortAnswerCorrect(userStr, correctStr) {
-      const u = normalizeNum(userStr);
-      const c = normalizeNum(correctStr);
-      if (u === "") return false;
-      const un = Number(u);
-      const cn = Number(c);
-      if (!Number.isNaN(un) && !Number.isNaN(cn)) {
-        return Math.abs(un - cn) < 0.001;
-      }
-      return u === c;
     }
 
     function showToast(msg) {
@@ -1159,7 +752,9 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add("hidden"), 2500);
+      el._t = setTimeout(function () {
+        el.classList.add("hidden");
+      }, 2500);
     }
 
     function openModal(title, msg, onConfirm) {
@@ -1178,7 +773,7 @@
       const s = Math.max(0, sec);
       const m = Math.floor(s / 60);
       const r = s % 60;
-      return `${String(m).padStart(2, "0")} : ${String(r).padStart(2, "0")}`;
+      return String(m).padStart(2, "0") + " : " + String(r).padStart(2, "0");
     }
 
     function updateTimerUI() {
@@ -1190,7 +785,7 @@
     function startTimer() {
       clearInterval(timerHandle);
       updateTimerUI();
-      timerHandle = setInterval(() => {
+      timerHandle = setInterval(function () {
         if (state.timerPaused || state.mode !== "exam" || state.submitted) return;
         if (state.timeLeft > 0) {
           state.timeLeft--;
@@ -1203,429 +798,121 @@
       }, 1000);
     }
 
-    function buildTable(tbl) {
-      const frag = document.createDocumentFragment();
-      if (tbl.caption) {
-        const cap = document.createElement("div");
-        cap.className = "table-caption";
-        cap.textContent = tbl.caption;
-        frag.appendChild(cap);
-      }
-      const wrap = document.createElement("div");
-      wrap.className = "table-wrap";
-      const table = document.createElement("table");
-      table.className = "data-table";
-      const thead = document.createElement("thead");
-      const htr = document.createElement("tr");
-      tbl.headers.forEach(h => {
-        const th = document.createElement("th");
-        th.textContent = h;
-        htr.appendChild(th);
-      });
-      thead.appendChild(htr);
-      table.appendChild(thead);
-
-      const tbody = document.createElement("tbody");
-      tbl.rows.forEach(r => {
-        const tr = document.createElement("tr");
-        r.forEach(cell => {
-          const td = document.createElement("td");
-          td.textContent = cell;
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-      table.appendChild(tbody);
-      wrap.appendChild(table);
-      frag.appendChild(wrap);
-
-      if (tbl.source) {
-        const src = document.createElement("div");
-        src.className = "table-source";
-        src.textContent = tbl.source;
-        frag.appendChild(src);
-      }
-      return frag;
-    }
-
-    function computeStats() {
-      let done = 0;
-      let p1Correct = 0;
-      PART1.forEach(q => {
-        if (state.p1[q.id] !== undefined) {
-          done++;
-          if (state.p1[q.id] === q.ans) p1Correct++;
-        }
-      });
-
-      let p2CorrectItems = 0;
-      let p2DoneQuestions = 0;
-      PART2.forEach(q => {
-        const rec = state.p2[q.id] || {};
-        const answeredAll = q.items.every(it => rec[it.key] !== undefined);
-        const answeredAny = q.items.some(it => rec[it.key] !== undefined);
-        if (answeredAll) p2DoneQuestions++;
-        else if (answeredAny) p2DoneQuestions += 0;
-        q.items.forEach(it => {
-          if (rec[it.key] !== undefined && rec[it.key] === it.ans) p2CorrectItems++;
-        });
-      });
-      done += p2DoneQuestions;
-
-      let p3Done = 0;
-      let p3Correct = 0;
-      PART3.forEach(q => {
-        const rec = state.p3[q.id];
-        if (rec && String(rec.val || "").trim() !== "") {
-          p3Done++;
-          if (isShortAnswerCorrect(rec.val, q.ans)) p3Correct++;
-        }
-      });
-      done += p3Done;
-
-      const totalUnits = PART1.length + PART2.length + PART3.length; // 56
-      return { done, totalUnits, p1Correct, p2CorrectItems, p3Correct };
-    }
-
     function renderModeUI() {
       document.getElementById("modeExamBtn").classList.toggle("active", state.mode === "exam");
       document.getElementById("modePracticeBtn").classList.toggle("active", state.mode === "practice");
-      document.getElementById("submitBar").classList.toggle("hidden", state.mode !== "exam" || state.submitted);
+      document.getElementById("submitBtn").classList.toggle("hidden", state.mode !== "exam" || state.submitted);
     }
 
-    function renderPart1() {
-      const list = document.getElementById("part1List");
+    function renderMCQ() {
+      const list = document.getElementById("mcqList");
       list.innerHTML = "";
-      const map = new Map(PART1.map(x => [x.id, x]));
+      const map = new Map(MCQ_DATA.map(function (x) { return [x.id, x]; }));
 
-      state.order1.forEach((id, idx) => {
-        const q = map.get(id);
-        const pick = state.p1[id];
+      let answered = 0;
+      let correct = 0;
+
+      state.order.forEach(function (id, idx) {
+        const item = map.get(id);
+        const pick = state.picks[id];
         const hasPick = pick !== undefined;
-        const lock = hasPick || state.submitted;
-        const reveal = state.mode === "practice" ? hasPick : state.submitted;
+        const locked = hasPick || state.submitted;
+        const showKey = state.mode === "practice" ? hasPick : state.submitted;
+
+        if (hasPick) {
+          answered++;
+          if (pick === item.ans) correct++;
+        }
 
         const card = document.createElement("div");
         card.className = "card";
 
         const head = document.createElement("div");
         head.className = "q-head";
+
         const badge = document.createElement("span");
         badge.className = "q-badge";
-        badge.textContent = `Câu ${idx + 1}`;
-        const text = document.createElement("div");
-        text.className = "q-text";
-        text.textContent = q.q;
-        head.append(badge, text);
+        badge.textContent = "Câu " + (idx + 1);
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.textContent = item.q;
+
+        head.append(badge, qText);
         card.appendChild(head);
 
-        if (q.table) card.appendChild(buildTable(q.table));
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "opts-list";
 
-        const opts = document.createElement("div");
-        opts.className = "opts-list";
-        q.opts.forEach((optText, i) => {
+        item.opts.forEach(function (optText, i) {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "opt-btn";
-          btn.disabled = lock;
+          btn.disabled = locked;
 
-          if (reveal) {
-            if (i === q.ans) btn.classList.add("correct");
-            else if (i === pick) btn.classList.add("wrong");
+          if (showKey) {
+            if (i === item.ans) {
+              btn.classList.add("correct");
+            } else if (i === pick) {
+              btn.classList.add("wrong");
+            }
           } else if (i === pick) {
             btn.classList.add("selected");
           }
 
           const letter = document.createElement("span");
           letter.className = "opt-letter";
-          letter.textContent = `${String.fromCharCode(65 + i)}.`;
+          letter.textContent = String.fromCharCode(65 + i) + ".";
+
           const span = document.createElement("span");
           span.textContent = optText;
+
           btn.append(letter, span);
 
-          if (!lock) {
-            btn.onclick = () => {
-              if (state.p1[id] !== undefined || state.submitted) return;
-              state.p1[id] = i;
+          if (!locked) {
+            btn.onclick = function () {
+              if (state.picks[id] !== undefined || state.submitted) return;
+              state.picks[id] = i;
               saveState();
               renderAll();
             };
           }
-          opts.appendChild(btn);
+
+          optsWrap.appendChild(btn);
         });
-        card.appendChild(opts);
 
-        if (reveal) {
+        card.appendChild(optsWrap);
+
+        if (locked) {
           const fb = document.createElement("div");
-          if (!hasPick) {
-            fb.className = "feedback warn";
-            fb.textContent = `🔒 Đã khóa đáp án — Chưa chọn. Đáp án đúng là ${String.fromCharCode(65 + q.ans)}.`;
-          } else if (pick === q.ans) {
-            fb.className = "feedback ok";
-            fb.textContent = "🔒 Đã khóa đáp án — Chính xác! (Không thể thay đổi)";
-          } else {
-            fb.className = "feedback bad";
-            fb.textContent = `🔒 Đã khóa đáp án — Chưa đúng. Đáp án đúng là ${String.fromCharCode(65 + q.ans)}. (Không thể thay đổi)`;
-          }
-          card.appendChild(fb);
-        } else if (hasPick) {
-          const fb = document.createElement("div");
-          fb.className = "feedback warn";
-          fb.textContent = `🔒 Đã khóa đáp án — Bạn đã chọn ${String.fromCharCode(65 + pick)} (không thể thay đổi).`;
-          card.appendChild(fb);
-        }
-
-        list.appendChild(card);
-      });
-    }
-
-    function renderPart2() {
-      const list = document.getElementById("part2List");
-      list.innerHTML = "";
-      const map = new Map(PART2.map(x => [x.id, x]));
-
-      state.order2.forEach((id, idx) => {
-        const q = map.get(id);
-        const rec = state.p2[id] || {};
-
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const head = document.createElement("div");
-        head.className = "q-head";
-        const badge = document.createElement("span");
-        badge.className = "q-badge";
-        badge.textContent = `Câu ${idx + 1}`;
-        const text = document.createElement("div");
-        text.className = "q-text";
-        text.textContent = "Đọc thông tin/bảng số liệu và chọn Đúng hoặc Sai cho từng ý a), b), c), d):";
-        head.append(badge, text);
-        card.appendChild(head);
-
-        if (q.passage) {
-          const p = document.createElement("div");
-          p.className = "passage-box";
-          p.textContent = q.passage;
-          card.appendChild(p);
-        }
-        if (q.table) card.appendChild(buildTable(q.table));
-
-        const tfList = document.createElement("div");
-        tfList.className = "tf-list";
-        q.items.forEach(it => {
-          const userVal = rec[it.key];
-          const hasPick = userVal !== undefined;
-          const lock = hasPick || state.submitted;
-          const reveal = state.mode === "practice" ? hasPick : state.submitted;
-
-          const row = document.createElement("div");
-          row.className = "tf-row";
-          if (reveal && hasPick) {
-            row.classList.add(userVal === it.ans ? "correct" : "wrong");
-          }
-
-          const top = document.createElement("div");
-          top.className = "tf-top";
-
-          const st = document.createElement("div");
-          st.className = "tf-statement";
-          st.innerHTML = `<strong>${it.key})</strong> `;
-          st.appendChild(document.createTextNode(it.text));
-
-          const btns = document.createElement("div");
-          btns.className = "tf-btns";
-
-          [true, false].forEach(val => {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "tf-btn";
-            b.textContent = val ? "Đúng" : "Sai";
-            b.disabled = lock;
-
-            if (reveal) {
-              if (it.ans === val) b.classList.add("correct");
-              else if (userVal === val && userVal !== it.ans) b.classList.add("wrong");
-            } else if (userVal === val) {
-              b.classList.add("selected");
-            }
-
-            if (!lock) {
-              b.onclick = () => {
-                if ((state.p2[id] && state.p2[id][it.key] !== undefined) || state.submitted) return;
-                if (!state.p2[id]) state.p2[id] = {};
-                state.p2[id][it.key] = val;
-                saveState();
-                renderAll();
-              };
-            }
-            btns.appendChild(b);
-          });
-
-          top.append(st, btns);
-          row.appendChild(top);
-
-          if (reveal) {
-            const info = document.createElement("div");
-            info.style.fontSize = "12.5px";
-            info.style.fontWeight = "700";
+          if (showKey) {
             if (!hasPick) {
-              info.style.color = "#92400e";
-              info.textContent = `🔒 Đã khóa đáp án — Chưa chọn. Đáp án đúng: ${it.ans ? "Đúng" : "Sai"}.`;
-            } else if (userVal === it.ans) {
-              info.style.color = "#14532d";
-              info.textContent = "🔒 Đã khóa đáp án — Chính xác! (Không thể thay đổi)";
+              fb.className = "feedback warn";
+              fb.textContent = "Chưa trả lời. Đáp án đúng là " + String.fromCharCode(65 + item.ans) + ".";
+            } else if (pick === item.ans) {
+              fb.className = "feedback ok";
+              fb.textContent = "🔒 Đã khóa đáp án: Chính xác!";
             } else {
-              info.style.color = "#7f1d1d";
-              info.textContent = `🔒 Đã khóa đáp án — Chưa đúng. Đáp án đúng: ${it.ans ? "Đúng" : "Sai"}. (Không thể thay đổi)`;
+              fb.className = "feedback bad";
+              fb.textContent = "🔒 Đã khóa đáp án: Chưa đúng — Đáp án đúng là " + String.fromCharCode(65 + item.ans) + ".";
             }
-            row.appendChild(info);
-          } else if (hasPick) {
-            const info = document.createElement("div");
-            info.style.fontSize = "12.5px";
-            info.style.fontWeight = "700";
-            info.style.color = "#92400e";
-            info.textContent = `🔒 Đã khóa đáp án — Bạn đã chọn ${userVal ? "Đúng" : "Sai"} (không thể thay đổi).`;
-            row.appendChild(info);
-          }
-
-          tfList.appendChild(row);
-        });
-
-        card.appendChild(tfList);
-        list.appendChild(card);
-      });
-    }
-
-    function renderPart3() {
-      const list = document.getElementById("part3List");
-      list.innerHTML = "";
-      const map = new Map(PART3.map(x => [x.id, x]));
-
-      state.order3.forEach((id, idx) => {
-        const q = map.get(id);
-        const rec = state.p3[id] || { val: "", checked: false };
-        const lock = rec.checked || state.submitted;
-        const reveal = state.mode === "practice" ? rec.checked : state.submitted;
-
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const head = document.createElement("div");
-        head.className = "q-head";
-        const badge = document.createElement("span");
-        badge.className = "q-badge";
-        badge.textContent = `Câu ${idx + 1}`;
-        const text = document.createElement("div");
-        text.className = "q-text";
-        text.textContent = q.q;
-        head.append(badge, text);
-        card.appendChild(head);
-
-        if (q.table) card.appendChild(buildTable(q.table));
-
-        const row = document.createElement("div");
-        row.className = "sa-row";
-
-        const input = document.createElement("input");
-        input.type = "text";
-        input.className = "sa-input";
-        input.inputMode = "decimal";
-        input.placeholder = "Nhập số (vd: 60,2)";
-        input.value = rec.val || "";
-        input.disabled = lock;
-        input.oninput = () => {
-          if (lock) return;
-          if (!state.p3[id]) state.p3[id] = { val: "", checked: false };
-          state.p3[id].val = input.value;
-          saveState();
-          updateProgressUI();
-        };
-        row.appendChild(input);
-
-        if (!lock) {
-          const checkBtn = document.createElement("button");
-          checkBtn.type = "button";
-          checkBtn.className = "btn btn-blue";
-          checkBtn.textContent = state.mode === "practice" ? "Kiểm tra & Khóa" : "Chốt đáp án";
-          checkBtn.onclick = () => {
-            if (String(input.value).trim() === "") {
-              showToast("Vui lòng nhập đáp án trước khi khóa.");
-              return;
-            }
-            state.p3[id] = { val: input.value, checked: true };
-            saveState();
-            renderAll();
-          };
-          row.appendChild(checkBtn);
-        }
-
-        card.appendChild(row);
-
-        if (reveal) {
-          const ok = isShortAnswerCorrect(rec.val, q.ans);
-          const fb = document.createElement("div");
-          if (String(rec.val || "").trim() === "") {
-            fb.className = "feedback warn";
-            fb.textContent = `🔒 Đã khóa đáp án — Chưa trả lời. Đáp án đúng: ${q.ans}`;
-          } else if (ok) {
-            fb.className = "feedback ok";
-            fb.textContent = `🔒 Đã khóa đáp án — Chính xác! Đáp án: ${q.ans} (Không thể thay đổi)`;
           } else {
-            fb.className = "feedback bad";
-            fb.textContent = `🔒 Đã khóa đáp án — Chưa đúng (bạn nhập: ${rec.val}). Đáp án đúng: ${q.ans} (Không thể thay đổi)`;
+            fb.className = "feedback warn";
+            fb.textContent = "🔒 Đã khóa đáp án (" + String.fromCharCode(65 + pick) + "). Bấm Nộp bài để xem kết quả.";
           }
-          card.appendChild(fb);
-        } else if (rec.checked) {
-          const fb = document.createElement("div");
-          fb.className = "feedback warn";
-          fb.textContent = `🔒 Đã khóa đáp án — Đã chốt: ${rec.val} (không thể thay đổi).`;
           card.appendChild(fb);
         }
 
         list.appendChild(card);
       });
-    }
 
-    function renderPart4() {
-      const list = document.getElementById("part4List");
-      list.innerHTML = "";
-      PART4.forEach((qText, idx) => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const head = document.createElement("div");
-        head.className = "q-head";
-        const badge = document.createElement("span");
-        badge.className = "q-badge indigo";
-        badge.textContent = `Tự luận ${idx + 1}`;
-        const text = document.createElement("div");
-        text.className = "q-text";
-        text.textContent = qText;
-        head.append(badge, text);
-
-        const ta = document.createElement("textarea");
-        ta.className = "essay-textarea";
-        ta.placeholder = "Ghi chú nhanh dàn ý trả lời của bạn (tự động lưu trên máy)...";
-        ta.value = state.p4[idx] || "";
-        ta.oninput = () => {
-          state.p4[idx] = ta.value;
-          saveState();
-        };
-
-        card.append(head, ta);
-        list.appendChild(card);
-      });
-    }
-
-    function updateProgressUI() {
-      const st = computeStats();
-      document.getElementById("statusText").textContent = `Đã làm: ${st.done}/${st.totalUnits} mục`;
-      document.getElementById("progressFill").style.width = `${Math.round((st.done / st.totalUnits) * 100)}%`;
+      document.getElementById("statusText").textContent = "Đã làm: " + answered + "/" + MCQ_DATA.length + " câu";
+      document.getElementById("progressFill").style.width = Math.round((answered / MCQ_DATA.length) * 100) + "%";
 
       const scoreEl = document.getElementById("scoreText");
       if (state.mode === "practice" || state.submitted) {
         scoreEl.classList.remove("hidden");
-        scoreEl.textContent = `I: ${st.p1Correct}/36 • II: ${st.p2CorrectItems}/36 ý • III: ${st.p3Correct}/11`;
+        scoreEl.textContent = "Đúng: " + correct + "/" + MCQ_DATA.length;
       } else {
         scoreEl.classList.add("hidden");
       }
@@ -1633,25 +920,62 @@
       const banner = document.getElementById("resultBanner");
       if (state.submitted && state.mode === "exam") {
         banner.classList.remove("hidden");
-        const scoreP1 = (st.p1Correct / 36) * 4.0;
-        const scoreP2 = (st.p2CorrectItems / 36) * 3.0;
-        const scoreP3 = (st.p3Correct / 11) * 1.0;
-        const total = (scoreP1 + scoreP2 + scoreP3).toFixed(2).replace(".", ",");
+        const score10 = ((correct / MCQ_DATA.length) * 10).toFixed(2).replace(".", ",");
         document.getElementById("resultSummary").textContent =
-          `Phần I: ${st.p1Correct}/36 câu (${scoreP1.toFixed(2).replace(".", ",")}đ) • Phần II: ${st.p2CorrectItems}/36 ý (${scoreP2.toFixed(2).replace(".", ",")}đ) • Phần III: ${st.p3Correct}/11 câu (${scoreP3.toFixed(2).replace(".", ",")}đ)`;
-        document.getElementById("resultScore").textContent = `${total} / 8,00`;
+          "Bạn trả lời đúng " + correct + "/" + MCQ_DATA.length + " câu (chưa làm: " + (MCQ_DATA.length - answered) + " câu).";
+        document.getElementById("resultScore").textContent = score10 + " / 10,00";
       } else {
         banner.classList.add("hidden");
       }
     }
 
+    function renderEssay() {
+      const list = document.getElementById("essayList");
+      list.innerHTML = "";
+
+      ESSAY_DATA.forEach(function (item, idx) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const head = document.createElement("div");
+        head.className = "q-head";
+
+        const badge = document.createElement("span");
+        badge.className = "q-badge indigo";
+        badge.textContent = "Tự luận " + (idx + 1);
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.textContent = item.q;
+
+        head.append(badge, qText);
+
+        const ta = document.createElement("textarea");
+        ta.className = "essay-textarea";
+        ta.placeholder = "Ghi chú nhanh câu trả lời của bạn (tự động lưu offline)...";
+        ta.value = state.essays[idx] || "";
+        ta.oninput = function () {
+          state.essays[idx] = ta.value;
+          saveState();
+        };
+
+        const det = document.createElement("details");
+        const sum = document.createElement("summary");
+        sum.textContent = "Xem đáp án gợi ý";
+        const body = document.createElement("div");
+        body.className = "ans-body";
+        body.textContent = item.a;
+        det.append(sum, body);
+
+        card.append(head, ta, det);
+        list.appendChild(card);
+      });
+    }
+
     function renderAll() {
       renderModeUI();
-      renderPart1();
-      renderPart2();
-      renderPart3();
-      renderPart4();
-      updateProgressUI();
+      renderMCQ();
+      renderEssay();
       updateTimerUI();
     }
 
@@ -1661,96 +985,97 @@
       saveState();
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast(isTimeout ? "Hết giờ làm bài! Đã tự động chấm điểm." : "Đã nộp bài và chấm điểm!");
+      showToast(isTimeout ? "Đã hết giờ làm bài! Hệ thống tự động chấm điểm." : "Đã nộp bài và chấm điểm thành công!");
     }
 
     function resetAll(reshuffle) {
-      state.p1 = {};
-      state.p2 = {};
-      state.p3 = {};
-      state.p4 = {};
+      state.picks = {};
+      state.essays = {};
       state.submitted = false;
       state.timeLeft = EXAM_DURATION_SEC;
       state.timerPaused = false;
       if (reshuffle) {
-        state.order1 = shuffle(PART1.map(x => x.id));
-        state.order2 = shuffle(PART2.map(x => x.id));
-        state.order3 = shuffle(PART3.map(x => x.id));
+        state.order = shuffle(MCQ_DATA.map(function (x) { return x.id; }));
       }
       saveState();
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("Đã làm mới toàn bộ bài làm.");
+      showToast("Đã làm mới bài làm.");
     }
 
     function downloadHTML() {
       try {
-        const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const content = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([content], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "on-tap-dia-li-12-nh-2026-2027.html";
+        a.download = "on-tap-cn12-nh-2026-2027.html";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast("Đã tải file Quiz (.html) về máy!");
       } catch (e) {
-        showToast("Không thể tải tự động trên trình duyệt này.");
+        showToast("Không thể tải tự động, vui lòng lưu trang bằng trình duyệt.");
       }
     }
 
-    // Events
-    document.getElementById("modeExamBtn").onclick = () => {
+    document.getElementById("modeExamBtn").onclick = function () {
       state.mode = "exam";
       saveState();
       renderAll();
     };
-    document.getElementById("modePracticeBtn").onclick = () => {
+
+    document.getElementById("modePracticeBtn").onclick = function () {
       state.mode = "practice";
       saveState();
       renderAll();
     };
-    document.getElementById("pauseBtn").onclick = () => {
+
+    document.getElementById("pauseBtn").onclick = function () {
       state.timerPaused = !state.timerPaused;
       saveState();
       updateTimerUI();
     };
-    document.getElementById("shuffleBtn").onclick = () => {
-      state.order1 = shuffle(PART1.map(x => x.id));
-      state.order2 = shuffle(PART2.map(x => x.id));
-      state.order3 = shuffle(PART3.map(x => x.id));
+
+    document.getElementById("shuffleBtn").onclick = function () {
+      state.order = shuffle(state.order);
       saveState();
-      renderAll();
-      showToast("Đã trộn thứ tự câu hỏi (giữ nguyên A-B-C-D và a-b-c-d).");
+      renderMCQ();
+      showToast("Đã trộn thứ tự câu hỏi (giữ nguyên thứ tự A, B, C, D).");
     };
-    document.getElementById("resetBtn").onclick = () => {
+
+    document.getElementById("resetBtn").onclick = function () {
       openModal(
         "Làm lại từ đầu?",
-        "Toàn bộ đáp án Phần I, II, III và ghi chú Phần IV sẽ bị xóa để bạn bắt đầu lại.",
-        () => resetAll(false)
+        "Toàn bộ đáp án đã khóa và ghi chú tự luận sẽ được xóa để bạn bắt đầu lại.",
+        function () { resetAll(false); }
       );
     };
-    document.getElementById("retryBtn").onclick = () => resetAll(true);
-    document.getElementById("submitExamBtn").onclick = () => {
-      const st = computeStats();
-      const msg = st.done < st.totalUnits
-        ? `Bạn mới hoàn thành ${st.done}/${st.totalUnits} mục. Vẫn muốn nộp bài và chấm điểm ngay?`
-        : "Bạn đã hoàn thành tất cả các phần. Xác nhận nộp bài và chấm điểm?";
-      openModal("Nộp bài & Chấm điểm", msg, () => submitExam(false));
+
+    document.getElementById("retryBtn").onclick = function () {
+      resetAll(true);
     };
+
+    document.getElementById("submitBtn").onclick = function () {
+      const answered = Object.keys(state.picks).length;
+      const msg = answered < MCQ_DATA.length
+        ? "Bạn mới làm " + answered + "/" + MCQ_DATA.length + " câu trắc nghiệm. Vẫn muốn nộp bài ngay?"
+        : "Bạn đã hoàn thành cả 40 câu. Xác nhận nộp bài và chấm điểm?";
+      openModal("Nộp bài & Chấm điểm", msg, function () { submitExam(false); });
+    };
+
     document.getElementById("downloadBtn").onclick = downloadHTML;
     document.getElementById("modalCancel").onclick = closeModal;
-    document.getElementById("modalConfirm").onclick = () => {
+    document.getElementById("modalConfirm").onclick = function () {
       if (typeof modalOnConfirm === "function") modalOnConfirm();
       closeModal();
     };
-    document.getElementById("modalOverlay").onclick = (e) => {
+    document.getElementById("modalOverlay").onclick = function (e) {
       if (e.target.id === "modalOverlay") closeModal();
     };
 
-    // Init
     loadState();
     renderAll();
     startTimer();
